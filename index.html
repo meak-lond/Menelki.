@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=24">
+<link rel="stylesheet" href="style.css?v=25">
 </head>
 <body>
 <svg style="display:none" aria-hidden="true">
@@ -58,6 +58,8 @@
   <symbol id="i-send" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></symbol>
   <symbol id="i-minus" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><line x1="9" y1="5" x2="9" y2="19"/><line x1="15" y1="5" x2="15" y2="19"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><polygon points="7 4 19 12 7 20 7 4"/></symbol>
 </svg>
 
 
@@ -109,6 +111,23 @@
 
 
 <div class="bandeau" id="bandeau" role="region" aria-label="Informations de la boutique" hidden></div>
+
+<section class="vitrine" id="vitrine" aria-roledescription="carrousel" aria-label="La vitrine MENELKI" hidden>
+  <div class="vit-scene" id="vit-scene">
+    <img class="vit-img" id="vit-img-0" alt="" decoding="async"><img class="vit-img" id="vit-img-1" alt="" decoding="async">
+    <div class="vit-voile" aria-hidden="true"></div>
+    <button type="button" class="vit-fl vit-prec" id="vit-prec" aria-label="Article précédent"><svg class="ic"><use href="#i-chevron"/></svg></button>
+    <button type="button" class="vit-fl vit-suiv" id="vit-suiv" aria-label="Article suivant"><svg class="ic"><use href="#i-chevron"/></svg></button>
+    <button type="button" class="vit-pause" id="vit-pause" aria-label="Mettre en pause le défilement"><svg class="ic"><use href="#i-pause"/></svg></button>
+    <div class="vit-info" id="vit-info">
+      <div class="vit-nom" id="vit-nom"></div>
+      <div class="vit-prix" id="vit-prix"></div>
+      <div class="vit-couleurs" id="vit-couleurs"></div>
+      <button type="button" class="vit-voir" id="vit-voir">Voir l'article</button>
+    </div>
+    <div class="vit-points" id="vit-points"></div>
+  </div>
+</section>
 
 <nav class="pastilles" aria-label="Catégories">
   <a class="pastille actif" href="#nouveautes" data-cat="">Tout</a>
@@ -363,7 +382,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js?v=24"></script>
 <script src="nav-mobile.js?v=19"></script>
-<script src="app.js?v=22"></script>
+<script src="app.js?v=23"></script>
 <script src="pwa.js?v=18"></script>
 </body>
 </html>

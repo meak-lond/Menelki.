@@ -339,10 +339,12 @@
       var a = el('a', 'lien-filtre', 'Tout afficher');
       a.addEventListener('click', function () { filtre = null; terme = ''; $('champ-recherche').value = ''; afficherProduits(); });
       info.appendChild(a);
+      vitrineArreter();
       lancerRecherche(defiler);
       return;
     }
-    if (!produits.length) { $('rail-nouveautes').textContent = 'La première collection arrive bientôt.'; return; }
+    if (!produits.length) { vitrineArreter(); $('rail-nouveautes').textContent = 'La première collection arrive bientôt.'; return; }
+    vitrine(produits);
     remplir('rail-nouveautes', produits.slice(0, 10));
     var v = produits.filter(function (p) { return p.meilleure_vente; });
     var promo = produits.filter(function (p) { return p.en_promo; });
@@ -1318,6 +1320,133 @@
     if (observe) { observe.observe(e); } else { e.classList.add('visible'); }
   });
   if (!observe) { document.querySelectorAll('.cat, .look-cadre').forEach(function (e) { e.classList.add('visible'); }); }
+
+  // ===== Vitrine animée (accueil) : les articles défilent, les couleurs changent seules =====
+  var DUREE_ARTICLE = 4200, DUREE_COULEUR = 1300;
+  var vit = { liste: [], cle: '', i: 0, c: 0, couche: 0, actif: false, pause: false, survol: false, visible: true, minuteur: null, degel: null, pret: false };
+  function mouvementReduit() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  function framesDe(p) {
+    var ci = p.couleurs_images || {}, f = [];
+    (p.couleurs || []).forEach(function (nom) { var u = urlImage(ci[nom]); if (u) { f.push({ nom: nom, url: u }); } });
+    if (f.length) { return f; }
+    return [{ nom: '', url: urlImage(p.image_url) || urlImage((p.images || [])[0]) }];
+  }
+  function vitrinePlanifier() {
+    clearTimeout(vit.minuteur);
+    if (!vit.actif || vit.pause || vit.survol || !vit.visible || document.hidden || !vit.liste.length) { return; }
+    var item = vit.liste[vit.i], multi = item.frames.length > 1;
+    if (vit.liste.length < 2 && !multi) { return; }
+    vit.minuteur = setTimeout(function () {
+      if (multi && vit.c < item.frames.length - 1) { vitrineAfficher(vit.i, vit.c + 1); }
+      else if (vit.liste.length > 1) { vitrineAfficher((vit.i + 1) % vit.liste.length, 0); }
+      else { vitrineAfficher(vit.i, 0); }
+      vitrinePlanifier();
+    }, multi ? DUREE_COULEUR : DUREE_ARTICLE);
+  }
+  function vitrineGeler(ms) {
+    vit.survol = true; clearTimeout(vit.minuteur); clearTimeout(vit.degel);
+    vit.degel = setTimeout(function () { vit.survol = false; vitrinePlanifier(); }, ms);
+  }
+  function vitrineAfficher(i, c) {
+    var item = vit.liste[i]; if (!item) { return; }
+    var autre = (i !== vit.i) || !vit.pret;
+    vit.i = i; vit.c = c;
+    var p = item.p, fr = item.frames[c] || item.frames[0];
+    // photo : on prépare la couche cachée, puis fondu enchaîné
+    var couches = [$('vit-img-0'), $('vit-img-1')];
+    vit.couche = 1 - vit.couche;
+    var nouv = couches[vit.couche], anc = couches[1 - vit.couche];
+    nouv.alt = p.nom + (fr.nom ? ' (' + fr.nom + ')' : '');
+    var montrer = function () { nouv.classList.add('on'); anc.classList.remove('on'); };
+    if (nouv.getAttribute('src') !== fr.url) { nouv.classList.remove('on'); nouv.src = fr.url; }
+    if (nouv.decode) { nouv.decode().then(montrer, montrer); } else { montrer(); }
+    var suiv = vit.liste[(i + 1) % vit.liste.length];
+    if (suiv && suiv.frames[0].url) { var pre = new Image(); pre.src = suiv.frames[0].url; }
+    // textes
+    if (autre) {
+      $('vit-nom').textContent = p.nom;
+      var pr = $('vit-prix'); pr.textContent = fcfa(p.prix);
+      if (p.en_promo && p.ancien_prix) { pr.appendChild(el('s', 'ancien', fcfa(p.ancien_prix))); }
+      var zc = $('vit-couleurs'); zc.textContent = '';
+      (p.couleurs || []).slice(0, 6).forEach(function (nom) {
+        var b = el('button', 'vit-c'); b.type = 'button'; b.setAttribute('data-nom', nom); b.setAttribute('aria-label', 'Couleur ' + nom); b.title = nom;
+        var rond = el('span', 'vit-rond'), t = teinte(nom), u = urlImage((p.couleurs_images || {})[nom]);
+        if (t) { rond.style.background = t; } else if (u) { rond.style.background = 'center/cover url("' + u + '")'; }
+        b.appendChild(rond);
+        b.addEventListener('click', function () {
+          var k = vit.liste[vit.i].frames.map(function (f) { return f.nom; }).indexOf(nom);
+          vitrineGeler(6000);
+          if (k >= 0) { vitrineAfficher(vit.i, k); } else { vitrineMarquer(nom); }
+        });
+        zc.appendChild(b);
+      });
+      var info = $('vit-info'); info.classList.remove('chg'); void info.offsetWidth; info.classList.add('chg');
+      document.querySelectorAll('#vit-points .vit-pt').forEach(function (x, k) { x.classList.toggle('on', k === i); if (k === i) { x.setAttribute('aria-current', 'true'); } else { x.removeAttribute('aria-current'); } });
+    }
+    vitrineMarquer(fr.nom);
+    vit.pret = true;
+  }
+  function vitrineMarquer(nom) {
+    document.querySelectorAll('#vit-couleurs .vit-c').forEach(function (x) { x.classList.toggle('actif', !!nom && x.getAttribute('data-nom') === nom); });
+  }
+  function vitrineArreter() {
+    vit.actif = false; clearTimeout(vit.minuteur);
+    var z = $('vitrine'); if (z) { z.hidden = true; }
+  }
+  function vitrine(prods) {
+    var z = $('vitrine'); if (!z) { return; }
+    var liste = prods.map(function (p) { return { p: p, frames: framesDe(p) }; })
+      .filter(function (x) { return !!x.frames[0].url; }).slice(0, 8);
+    if (!liste.length) { vitrineArreter(); return; }
+    var cle = liste.map(function (x) { return x.p.id; }).join(',');
+    z.hidden = false; vit.actif = true;
+    if (vit.cle !== cle) {
+      vit.cle = cle; vit.liste = liste; vit.pret = false; vit.i = 0; vit.c = 0;
+      var pts = $('vit-points'); pts.textContent = '';
+      liste.forEach(function (x, k) {
+        var b = el('button', 'vit-pt'); b.type = 'button'; b.setAttribute('aria-label', 'Article ' + (k + 1) + ' sur ' + liste.length);
+        b.addEventListener('click', function () { vitrineGeler(5000); vitrineAfficher(k, 0); });
+        pts.appendChild(b);
+      });
+      $('vit-prec').style.display = $('vit-suiv').style.display = pts.style.display = liste.length > 1 ? '' : 'none';
+      vitrineAfficher(0, 0);
+    }
+    vitrinePlanifier();
+  }
+  function vitrineAller(d) {
+    if (!vit.liste.length) { return; }
+    vitrineGeler(5000);
+    vitrineAfficher((vit.i + d + vit.liste.length) % vit.liste.length, 0);
+  }
+  (function vitrineInit() {
+    var z = $('vitrine'); if (!z) { return; }
+    $('vit-prec').addEventListener('click', function () { vitrineAller(-1); });
+    $('vit-suiv').addEventListener('click', function () { vitrineAller(1); });
+    $('vit-voir').addEventListener('click', function () { if (vit.liste[vit.i]) { ouvrirFiche(vit.liste[vit.i].p); } });
+    $('vit-img-0').addEventListener('click', function () { if (vit.liste[vit.i]) { ouvrirFiche(vit.liste[vit.i].p); } });
+    $('vit-img-1').addEventListener('click', function () { if (vit.liste[vit.i]) { ouvrirFiche(vit.liste[vit.i].p); } });
+    function icone(enPause) {
+      var u = $('vit-pause').querySelector('use'); u.setAttribute('href', enPause ? '#i-play' : '#i-pause');
+      $('vit-pause').setAttribute('aria-label', enPause ? 'Relancer le défilement' : 'Mettre en pause le défilement');
+    }
+    vit.pause = mouvementReduit(); icone(vit.pause);
+    $('vit-pause').addEventListener('click', function () { vit.pause = !vit.pause; icone(vit.pause); vitrinePlanifier(); });
+    var x0 = null;
+    $('vit-scene').addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; vitrineGeler(3000); }, { passive: true });
+    $('vit-scene').addEventListener('touchend', function (e) {
+      if (x0 === null) { return; }
+      var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) { vitrineAller(dx < 0 ? 1 : -1); }
+    }, { passive: true });
+    if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+      $('vit-scene').addEventListener('mouseenter', function () { vit.survol = true; clearTimeout(vit.minuteur); });
+      $('vit-scene').addEventListener('mouseleave', function () { vit.survol = false; vitrinePlanifier(); });
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { vit.visible = es[0].isIntersecting; vitrinePlanifier(); }, { threshold: 0.3 }).observe(z);
+    }
+    document.addEventListener('visibilitychange', vitrinePlanifier);
+  })();
 
   chargerProduits();
 })();
