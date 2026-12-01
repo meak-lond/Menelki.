@@ -189,6 +189,46 @@
   }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }) : null;
   function reveler(e) { e.classList.add('revele'); if (observe) { observe.observe(e); } else { e.classList.add('visible'); } }
 
+  // Pastilles de couleur : nom de couleur -> teinte (sinon la photo de la couleur, sinon un ton neutre)
+  var TEINTES = [
+    [/bordeaux|grenat|vin/, '#611927'], [/marine/, '#1f2a44'], [/bleu ?ciel|ciel/, '#8fb8de'], [/bleu/, '#2f5fa8'],
+    [/noir/, '#100906'], [/blanc|ecru|ivoire/, '#f6f1ea'], [/creme/, '#f9e7d4'], [/beige|sable|nude/, '#d9c3a3'],
+    [/camel|marron|brun|chocolat|cafe/, '#7a4e2d'], [/kaki|olive/, '#5b6340'], [/vert/, '#2f7a4a'], [/jaune|moutarde/, '#e8c21a'],
+    [/orange|cuivre|rouille/, '#d9792b'], [/rose|fuchsia/, '#e9a1b8'], [/rouge/, '#c1272d'], [/violet|mauve|lilas/, '#7b5ea7'],
+    [/gris|anthracite|charbon/, '#8a8580'], [/argent/, '#c4c4c4'], [/or\b|dore/, '#c9a24a']
+  ];
+  function teinte(nom) {
+    var n = String(nom).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    for (var i = 0; i < TEINTES.length; i++) { if (TEINTES[i][0].test(n)) { return TEINTES[i][1]; } }
+    return '';
+  }
+  function pastillesCouleur(p, ph) {
+    var cols = p.couleurs || [], ci = p.couleurs_images || {};
+    if (cols.length < 2) { return null; }
+    var zone = el('div', 'pastilles-c');
+    var img = ph.querySelector('img');
+    var MAX = 4;
+    cols.slice(0, MAX).forEach(function (nom) {
+      var b = el('button', 'pc'), u = urlImage(ci[nom]), t = teinte(nom);
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Couleur ' + nom);
+      b.title = nom;
+      var rond = el('span', 'pc-rond');
+      if (t) { rond.style.background = t; }
+      else if (u) { rond.style.background = 'center/cover url("' + u + '")'; }
+      b.appendChild(rond);
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        zone.querySelectorAll('.pc').forEach(function (x) { x.classList.remove('actif'); x.removeAttribute('aria-pressed'); });
+        b.classList.add('actif'); b.setAttribute('aria-pressed', 'true');
+        if (u && img) { img.src = u; }
+      });
+      zone.appendChild(b);
+    });
+    if (cols.length > MAX) { zone.appendChild(el('span', 'pc-plus', '+' + (cols.length - MAX))); }
+    return zone;
+  }
+
   function carte(p) {
     var c = el('div', 'fiche');
     var ph = el('div', 'photo');
@@ -208,7 +248,10 @@
     if (favori(p.id)) { coeur.classList.add('actif'); }
     coeur.addEventListener('click', function (e) { e.stopPropagation(); basculerFavori(p); });
     ph.appendChild(coeur);
-    c.appendChild(ph); c.appendChild(inf); c.appendChild(b);
+    c.appendChild(ph); c.appendChild(inf);
+    var pcs = pastillesCouleur(p, ph);
+    if (pcs) { c.appendChild(pcs); }
+    c.appendChild(b);
     ph.addEventListener('click', function () { ouvrirFiche(p); });
     inf.addEventListener('click', function () { ouvrirFiche(p); });
     reveler(c);
