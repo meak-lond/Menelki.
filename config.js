@@ -53,3 +53,14 @@ var EDITEUR_NUMERO = '';     // numéro d'immatriculation, si tu en as un
 // Tant que cette ligne est vide, aucun outil de statistiques n'est chargé.
 // Même rempli, le suivi ne démarre que pour les visiteurs qui acceptent les cookies.
 var GA_ID = 'G-4DH45PTQKB';     // ex. 'G-ABC123DEF4'
+
+// --- 11. Bandeau défilant (sous l'accueil) ---
+// Chaque ligne défile en boucle. Laisse la liste vide ( [] ) pour masquer le bandeau.
+var BANDEAU_TEXTES = [
+  'Wear your story',
+  'Livraison Yamoussoukro 1 000 FCFA',
+  'Livraison Abidjan 1 500 FCFA',
+  'Livré en 3 jours maximum',
+  'Paiement Wave · Orange Money',
+  '@menelki_shop'
+];

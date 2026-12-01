@@ -25,6 +25,28 @@
     document.body.classList.toggle('a-pill', !!n);
   });
 
+  // Bandeau défilant : les textes viennent de BANDEAU_TEXTES dans config.js
+  (function bandeau() {
+    var zone = $('bandeau');
+    var textes = (typeof BANDEAU_TEXTES !== 'undefined' && BANDEAU_TEXTES && BANDEAU_TEXTES.length) ? BANDEAU_TEXTES : [];
+    if (!zone || !textes.length) { return; }
+    var piste = document.createElement('div');
+    piste.className = 'bandeau-piste';
+    for (var copie = 0; copie < 2; copie++) {
+      var groupe = document.createElement('div');
+      groupe.className = 'bandeau-groupe';
+      if (copie) { groupe.setAttribute('aria-hidden', 'true'); }
+      textes.forEach(function (t) {
+        var s = document.createElement('span');
+        s.textContent = t;
+        groupe.appendChild(s);
+      });
+      piste.appendChild(groupe);
+    }
+    zone.appendChild(piste);
+    zone.hidden = false;
+  })();
+
   var dernierY = 0;
   function barres(y) {
     if (y > 260 && y > dernierY + 6) { document.body.classList.add('barres-cachees'); }
