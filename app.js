@@ -1329,7 +1329,10 @@
     var ci = p.couleurs_images || {}, f = [];
     (p.couleurs || []).forEach(function (nom) { var u = urlImage(ci[nom]); if (u) { f.push({ nom: nom, url: u }); } });
     if (f.length) { return f; }
-    return [{ nom: '', url: urlImage(p.image_url) || urlImage((p.images || [])[0]) }];
+    // Couleurs pas encore reliées à des photos : on fait défiler les photos de l'article
+    var toutes = (p.images || []).map(urlImage).filter(Boolean);
+    if (toutes.length > 1) { return toutes.map(function (u) { return { nom: '', url: u }; }); }
+    return [{ nom: '', url: urlImage(p.image_url) || toutes[0] || '' }];
   }
   function vitrinePlanifier() {
     clearTimeout(vit.minuteur);

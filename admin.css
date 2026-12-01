@@ -608,3 +608,11 @@ input:focus,select:focus,textarea:focus{background:rgba(255,255,255,.11);border-
   #lateral,.haut,#barre-bas{background:#100906}
   input,select,textarea{background:#1a120d}
 }
+
+/* Photo de chaque couleur (formulaire article) */
+.liens-couleurs{margin:4px 0 6px}
+.lien-couleur{display:flex;align-items:center;gap:10px;margin:8px 0}
+.lc-nom{flex:0 0 28%;min-width:0;font-weight:600;overflow-wrap:anywhere}
+.lc-choix{flex:1;min-width:0;font-size:16px}
+.lc-mini{width:44px;height:55px;object-fit:cover;border-radius:10px;flex:none}
+.lc-mini[hidden]{display:none}

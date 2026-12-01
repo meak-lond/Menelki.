@@ -11,6 +11,7 @@
   var CATS = { vetements: 'Vêtements', chaussures: 'Chaussures', bijoux: 'Bijoux', bracelets: 'Bracelets' };
   var articles = [];
   var enCours = null;      // id de l'article modifié, ou null pour un nouvel article
+  var liensCouleurs = {};  // couleur -> adresse de la photo qui la montre
   var photos = [];         // adresses des photos de l'article en cours
   var envoiEnCours = 0;
 
@@ -291,6 +292,7 @@
     $('f-ancien').value = (p.ancien_prix === undefined || p.ancien_prix === null) ? '' : p.ancien_prix;
     $('bloc-ancien').hidden = !$('f-promo').checked;
     photos = (p.images && p.images.length) ? p.images.slice() : (p.image_url ? [p.image_url] : []);
+    liensCouleurs = Object.assign({}, p.couleurs_images || {});
     dessinerPhotos();
   }
 
@@ -326,6 +328,43 @@
       if (i === 0) { c.appendChild(el('span', 'etiq', 'Principale')); }
       z.appendChild(c);
     });
+    dessinerLiensCouleurs();
+  }
+
+  // Relie chaque couleur à la photo qui la montre (la vitrine et les pastilles du site s'en servent)
+  function dessinerLiensCouleurs() {
+    var z = $('liens-couleurs'); if (!z) { return; }
+    z.textContent = '';
+    var noms = listeDe($('f-couleurs').value);
+    if (noms.length < 2 || photos.length < 2) { z.hidden = true; return; }
+    z.hidden = false;
+    z.appendChild(el('p', 'aide', 'Choisis la photo qui montre chaque couleur. Sur la boutique, la vitrine et les pastilles de couleur changent de photo avec la couleur.'));
+    noms.forEach(function (nom) {
+      var ligne = el('div', 'lien-couleur');
+      ligne.appendChild(el('span', 'lc-nom', nom));
+      var sel = el('select', 'lc-choix');
+      sel.setAttribute('aria-label', 'Photo de la couleur ' + nom);
+      var o0 = el('option', '', 'Aucune photo'); o0.value = ''; sel.appendChild(o0);
+      photos.forEach(function (u, i) {
+        var o = el('option', '', 'Photo ' + (i + 1) + (i === 0 ? ' (principale)' : '')); o.value = u; sel.appendChild(o);
+      });
+      sel.value = (liensCouleurs[nom] && photos.indexOf(liensCouleurs[nom]) >= 0) ? liensCouleurs[nom] : '';
+      var mini = el('img', 'lc-mini'); mini.alt = ''; if (sel.value) { mini.src = sel.value; } else { mini.hidden = true; }
+      sel.addEventListener('change', function () {
+        if (sel.value) { liensCouleurs[nom] = sel.value; mini.src = sel.value; mini.hidden = false; }
+        else { delete liensCouleurs[nom]; mini.hidden = true; }
+      });
+      ligne.appendChild(sel); ligne.appendChild(mini);
+      z.appendChild(ligne);
+    });
+  }
+  $('f-couleurs').addEventListener('input', dessinerLiensCouleurs);
+  function liensPropres() {
+    var out = {};
+    listeDe($('f-couleurs').value).forEach(function (nom) {
+      if (liensCouleurs[nom] && photos.indexOf(liensCouleurs[nom]) >= 0) { out[nom] = liensCouleurs[nom]; }
+    });
+    return out;
   }
 
   // Réduit la photo (1600 px max, JPEG) avant l'envoi : plus rapide et plus léger
@@ -386,7 +425,7 @@
     var charge = {
       nom: nom, categorie: $('f-cat').value, prix: prix,
       image_url: photos[0] || null, images: photos.slice(),
-      tailles: listeDe($('f-tailles').value), couleurs: listeDe($('f-couleurs').value),
+      tailles: listeDe($('f-tailles').value), couleurs: listeDe($('f-couleurs').value), couleurs_images: liensPropres(),
       description: $('f-desc').value.trim() || null, matieres: $('f-mat').value.trim() || null,
       stock: stock, seuil_stock: seuil, disponible: $('f-dispo').checked, meilleure_vente: $('f-best').checked,
       en_promo: promo, ancien_prix: promo ? ancien : null
