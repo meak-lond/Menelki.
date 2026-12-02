@@ -44,6 +44,17 @@
     secours();
   }
 
+  // Pastilles de couleur d'une carte : elles « sortent » l'une après l'autre
+  function pastillesEntree(carte, delaiCarte) {
+    var ronds = carte.querySelectorAll('.pc-rond');
+    ronds.forEach(function (r, i) {
+      if (i > 7) { return; }
+      r.style.opacity = '0';
+      var a = animate(r, { opacity: [0, 1], scale: [0, 1] }, Object.assign({ delay: delaiCarte + 0.2 + i * 0.06 }, ressort));
+      Promise.resolve(a).then(function () { r.style.opacity = ''; r.style.transform = ''; r.style.scale = ''; }, function () {});
+    });
+  }
+
   /* ===== Étape B : apparition au scroll, en cascade =====
      app.js ajoute la classe .visible quand un élément .revele arrive à l'écran.
      Ici on surveille ce changement et on joue l'animation Motion à la place de la transition CSS. */
@@ -65,6 +76,7 @@
       var anim = animate(el, { opacity: [0, 1], y: [grand ? 44 : 26, 0] }, Object.assign({ delay: delai }, ressort));
       // Quand c'est fini, on retire les styles posés par Motion pour ne pas gêner le survol / le CSS
       Promise.resolve(anim).then(function () { el.style.opacity = ''; el.style.transform = ''; }, function () {});
+      if (el.classList.contains('fiche')) { pastillesEntree(el, delai); }
     }
 
     new MutationObserver(function (liste) {
@@ -79,4 +91,48 @@
   } catch (e) {
     racine.classList.remove('mo-scroll');
   }
+
+  /* ===== Étape C : cartes produit (effet au toucher, cœur, pastilles de couleur) ===== */
+  try {
+    function fini(anim, el) {
+      Promise.resolve(anim).then(function () { el.style.transform = ''; el.style.scale = ''; el.style.opacity = ''; }, function () {});
+    }
+
+    // 1. Toucher une carte : elle s'enfonce légèrement, puis revient avec un ressort
+    var carteAppuyee = null;
+    document.addEventListener('pointerdown', function (e) {
+      var t = e.target;
+      if (!t.closest || t.closest('.coeur-f, .pc, button, a')) { return; }
+      var carte = t.closest('.fiche');
+      if (!carte) { return; }
+      carteAppuyee = carte;
+      animate(carte, { scale: 0.97 }, { duration: 0.15, ease: douce });
+    }, { capture: true, passive: true });
+    function relacher() {
+      if (!carteAppuyee) { return; }
+      var c = carteAppuyee; carteAppuyee = null;
+      fini(animate(c, { scale: 1 }, ressort), c);
+    }
+    document.addEventListener('pointerup', relacher, { capture: true, passive: true });
+    document.addEventListener('pointercancel', relacher, { capture: true, passive: true });
+
+    // 2. Cœur des favoris : petit « pop »
+    // 3. Pastille de couleur : petit « pop » au toucher
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t.closest) { return; }
+      var coeur = t.closest('.coeur-f');
+      if (coeur) {
+        var ic = coeur.querySelector('.ic') || coeur;
+        fini(animate(ic, { scale: [1, 1.45, 1] }, { duration: 0.45, ease: douce }), ic);
+        return;
+      }
+      var pc = t.closest('.pc');
+      if (pc) {
+        var rond = pc.querySelector('.pc-rond');
+        if (rond) { fini(animate(rond, { scale: [1, 1.35, 1] }, { duration: 0.4, ease: douce }), rond); }
+      }
+    }, true);
+
+  } catch (e) {}
 })();
