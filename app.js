@@ -1070,7 +1070,7 @@
 
   if (!commandesOuvertes()) {
     var bandeau = document.querySelector('.defile');
-    if (bandeau) { bandeau.textContent = 'Ouverture bientôt · Inscris-toi pour être prévenu(e) · MENELKI · Wear your story'; }
+    if (bandeau) { bandeau.textContent = 'Ouverture bientôt · Inscris-toi pour être prévenu(e) · MENELKI · On gère le style, on est ensemble'; }
   }
 
   // ===== Newsletter =====

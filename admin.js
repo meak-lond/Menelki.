@@ -1057,7 +1057,7 @@
     l2('Total', c.total.toLocaleString('fr-FR') + ' FCFA', true);
     b.appendChild(tot);
     var pied = el('div', 'bon-pied');
-    pied.appendChild(el('span', '', 'Merci pour ta commande. Wear your story.'));
+    pied.appendChild(el('span', '', 'Merci pour ta commande. On est ensemble !'));
     pied.appendChild(el('span', '', 'Préparé [ ]   Contrôlé [ ]   Remis [ ]'));
     b.appendChild(pied);
     return b;

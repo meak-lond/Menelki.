@@ -57,7 +57,7 @@ var GA_ID = 'G-4DH45PTQKB';     // ex. 'G-ABC123DEF4'
 // --- 11. Bandeau défilant (sous l'accueil) ---
 // Chaque ligne défile en boucle. Laisse la liste vide ( [] ) pour masquer le bandeau.
 var BANDEAU_TEXTES = [
-  'Wear your story',
+  'On gère le style, on est ensemble',
   'Livraison Yamoussoukro 1 000 FCFA',
   'Livraison Abidjan 1 500 FCFA',
   'Livré en 3 jours maximum',

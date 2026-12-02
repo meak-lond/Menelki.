@@ -1,6 +1,6 @@
 # MENELKI
 
-**Wear your story.** Boutique en ligne de streetwear élégant (vêtements, chaussures, bijoux et bracelets), basée à Yamoussoukro, Côte d'Ivoire.
+**On gère le style, on est ensemble, c'est MENELKI ohhh !** Boutique en ligne de streetwear élégant (vêtements, chaussures, bijoux et bracelets), basée à Yamoussoukro, Côte d'Ivoire.
 
 🌐 Site : https://meak-lond.github.io/Menelki./
 📸 Instagram : [@menelki_shop](https://www.instagram.com/menelki_shop) · 🎵 TikTok : [@menelki_shop](https://www.tiktok.com/@menelki_shop)

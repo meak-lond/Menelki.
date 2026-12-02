@@ -8,7 +8,7 @@ description: À utiliser pour créer le contenu publicitaire de MENELKI (légend
 Budget : zéro pour l'instant. Tout est organique (publications, vidéos courtes, bouche-à-oreille). Claude prépare le contenu, l'utilisateur publie lui-même.
 
 ## Identité
-- Marque : MENELKI, streetwear élégant, mystérieux, urbain. Slogan : « Wear your story ».
+- Marque : MENELKI, streetwear élégant, mystérieux, urbain. Slogan : « On gère le style, on est ensemble, c'est MENELKI ohhh ! » (ancien : « Wear your story »).
 - Palette et logo : voir `references/marque.md`.
 - Ton : tutoiement, phrases courtes, un peu de mystère, jamais de promesse exagérée. Français de Côte d'Ivoire naturel, sans argot forcé.
 

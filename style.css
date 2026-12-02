@@ -782,3 +782,8 @@ body{background:var(--aurore),var(--noir);background-repeat:no-repeat}
 /* ===== Motion (étape E) : la vitrine est animée par Motion, on coupe les transitions et animations CSS correspondantes ===== */
 .mo-vit .vit-img{transition:none}
 .mo-vit .vit-info.chg .vit-nom,.mo-vit .vit-info.chg .vit-prix{animation:none}
+
+/* ===== Nouveau slogan dans le hero : 4 lignes + une ligne finale en cuivre ===== */
+.hero-long .ligne{font-size:clamp(2.4rem,11.5vw,6.4rem)}
+.hero-long .ligne.ligne-fin{font-size:clamp(1.15rem,5.2vw,2.6rem);letter-spacing:.04em;margin-top:.5em}
+.hero-long .ligne-fin>span{color:var(--cuivre,#b87a3c);-webkit-text-stroke:0;font-weight:700}

@@ -1,5 +1,5 @@
 /* MENELKI : animations avec Motion (motion.dev)
-   Étape A : entrée du hero (« Wear your story »).
+   Étape A : entrée du hero (slogan « On gère le style, on est ensemble »).
    Si Motion ne charge pas, ou si l'iPhone a « Réduire les animations », on retire la classe .mo
    et le hero s'affiche normalement (aucun élément ne reste caché). */
 (function () {

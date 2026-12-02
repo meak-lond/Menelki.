@@ -1,6 +1,6 @@
 # Identité de marque
 
-- Nom : MENELKI. Slogan : « Wear your story ».
+- Nom : MENELKI. Slogan : « On gère le style, on est ensemble, c'est MENELKI ohhh ! » (ancien slogan : « Wear your story », encore présent dans la première vidéo publicitaire et dans le logo).
 - Site : https://meak-lond.github.io/Menelki./
 - Instagram `menelki_shop`, TikTok `@menelki_shop`, Facebook (page profile.php?id=61579555643124). YouTube : pas de compte pour l'instant.
 - Logo : symbole « Éclat » (étoile + orbite), fichiers `menelki-symbole-blanc.svg`, `menelki-symbole-noir.svg`, `menelki-logo-blanc.svg`.
