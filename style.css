@@ -772,3 +772,6 @@ body{background:var(--aurore),var(--noir);background-repeat:no-repeat}
 /* ===== Motion (étape A) : état de départ du hero, retiré par motion-effets.js (ou par le secours) ===== */
 .mo .hero-sur,.mo .hero-sous,.mo .hero .boutons,.mo .defiler{opacity:0}
 .mo .hero-titre .ligne>span{opacity:0;transform:translateY(110%)}
+
+/* ===== Motion (étape B) : l'apparition au scroll est jouée par Motion, on coupe la transition CSS ===== */
+.mo-scroll .js .revele,.js.mo-scroll .revele{transition:none}

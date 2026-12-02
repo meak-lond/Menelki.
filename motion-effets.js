@@ -43,4 +43,40 @@
   } catch (e) {
     secours();
   }
+
+  /* ===== Étape B : apparition au scroll, en cascade =====
+     app.js ajoute la classe .visible quand un élément .revele arrive à l'écran.
+     Ici on surveille ce changement et on joue l'animation Motion à la place de la transition CSS. */
+  try {
+    racine.classList.add('mo-scroll');
+    var deja = (typeof WeakSet === 'function') ? new WeakSet() : null;
+    var rang = 0, minuteurRang = null;
+
+    function apparait(el) {
+      if (deja) { if (deja.has(el)) { return; } deja.add(el); }
+      // Éléments qui arrivent en même temps : on les décale l'un après l'autre (6 maximum)
+      var delai = Math.min(rang, 6) * 0.08;
+      rang++;
+      clearTimeout(minuteurRang);
+      minuteurRang = setTimeout(function () { rang = 0; }, 150);
+
+      var grand = el.classList.contains('cat');
+      el.style.opacity = '0'; // caché pendant le petit délai de la cascade
+      var anim = animate(el, { opacity: [0, 1], y: [grand ? 44 : 26, 0] }, Object.assign({ delay: delai }, ressort));
+      // Quand c'est fini, on retire les styles posés par Motion pour ne pas gêner le survol / le CSS
+      Promise.resolve(anim).then(function () { el.style.opacity = ''; el.style.transform = ''; }, function () {});
+    }
+
+    new MutationObserver(function (liste) {
+      liste.forEach(function (m) {
+        var el = m.target;
+        if (el.classList && el.classList.contains('revele') && el.classList.contains('visible')) { apparait(el); }
+      });
+    }).observe(document.body, { attributes: true, attributeFilter: ['class'], subtree: true });
+
+    // Éléments déjà visibles avant que Motion soit prêt : on ne les relance pas
+    document.querySelectorAll('.revele.visible').forEach(function (el) { if (deja) { deja.add(el); } });
+  } catch (e) {
+    racine.classList.remove('mo-scroll');
+  }
 })();
