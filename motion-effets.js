@@ -187,4 +187,82 @@
   } catch (e) {
     racine.classList.remove('mo-panier');
   }
+
+  /* ===== Étape E : vitrine (fondu des photos, zoom doux, textes et couleurs) =====
+     app.js gère le défilement ; ici on surveille ses changements de classes et on joue les animations Motion. */
+  try {
+    var scene = document.getElementById('vit-scene');
+    if (scene) {
+      racine.classList.add('mo-vit');
+      var encours = (typeof WeakMap === 'function') ? new WeakMap() : null;
+
+      function lancer(el, props, options, nettoyage) {
+        var avant = encours && encours.get(el);
+        if (avant) { avant.forEach(function (c) { try { c.cancel(); } catch (e) {} }); }
+        var ctrl = animate(el, props, options);
+        if (encours) { encours.set(el, [ctrl]); }
+        Promise.resolve(ctrl).then(function () { nettoyage(); }, function () {});
+        return ctrl;
+      }
+
+      // 1. Photos : fondu enchaîné doux + zoom lent qui se pose
+      var etatImg = (typeof WeakMap === 'function') ? new WeakMap() : null;
+      function changementImage(img) {
+        var on = img.classList.contains('on');
+        if (etatImg) { if (etatImg.get(img) === on) { return; } etatImg.set(img, on); }
+        if (on) {
+          img.style.zIndex = '1';
+          var a1 = animate(img, { opacity: [0, 1] }, { duration: 0.8, ease: 'easeInOut' });
+          var a2 = animate(img, { scale: [1.09, 1] }, { duration: 5, ease: douce });
+          Promise.resolve(a1).then(function () { img.style.opacity = ''; img.style.zIndex = ''; }, function () {});
+          Promise.resolve(a2).then(function () { img.style.transform = ''; img.style.scale = ''; }, function () {});
+        } else {
+          img.style.zIndex = '';
+          var a3 = animate(img, { opacity: [1, 0] }, { duration: 0.8, ease: 'easeInOut' });
+          Promise.resolve(a3).then(function () { img.style.opacity = ''; }, function () {});
+        }
+      }
+      var obsImg = new MutationObserver(function (liste) { liste.forEach(function (m) { changementImage(m.target); }); });
+      ['vit-img-0', 'vit-img-1'].forEach(function (id) {
+        var img = document.getElementById(id);
+        if (!img) { return; }
+        if (etatImg) { etatImg.set(img, img.classList.contains('on')); }
+        obsImg.observe(img, { attributes: true, attributeFilter: ['class'] });
+      });
+
+      // 2. Textes : nom, prix et bouton arrivent avec un ressort quand l'article change
+      var info = document.getElementById('vit-info');
+      if (info) {
+        new MutationObserver(function () {
+          if (!info.classList.contains('chg')) { return; }
+          [['vit-nom', 0, 18], ['vit-prix', 0.08, 18], ['vit-voir', 0.16, 14]].forEach(function (x) {
+            var el = document.getElementById(x[0]);
+            if (!el) { return; }
+            lancer(el, { opacity: [0, 1], y: [x[2], 0] }, Object.assign({ delay: x[1] }, ressort), function () { el.style.opacity = ''; el.style.transform = ''; });
+          });
+        }).observe(info, { attributes: true, attributeFilter: ['class'] });
+      }
+
+      // 3. Couleurs : la pastille choisie fait un petit « pop »
+      var etatCouleur = (typeof WeakMap === 'function') ? new WeakMap() : null;
+      var zoneCouleurs = document.getElementById('vit-couleurs');
+      if (zoneCouleurs) {
+        new MutationObserver(function (liste) {
+          liste.forEach(function (m) {
+            var b = m.target;
+            if (!b.classList || !b.classList.contains('vit-c')) { return; }
+            var actif = b.classList.contains('actif');
+            var avant = etatCouleur ? etatCouleur.get(b) : false;
+            if (etatCouleur) { etatCouleur.set(b, actif); }
+            if (actif && !avant) {
+              var rond = b.querySelector('.vit-rond');
+              if (rond) { lancer(rond, { scale: [1, 1.45, 1.08] }, { duration: 0.45, ease: douce }, function () { rond.style.transform = ''; rond.style.scale = ''; }); }
+            }
+          });
+        }).observe(zoneCouleurs, { attributes: true, attributeFilter: ['class'], subtree: true });
+      }
+    }
+  } catch (e) {
+    racine.classList.remove('mo-vit');
+  }
 })();

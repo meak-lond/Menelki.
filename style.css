@@ -778,3 +778,7 @@ body{background:var(--aurore),var(--noir);background-repeat:no-repeat}
 
 /* ===== Motion (étape D) : l'ouverture du panier est jouée par Motion, on coupe l'animation CSS ===== */
 .mo-panier #panier-fond.open>.compte{animation:none}
+
+/* ===== Motion (étape E) : la vitrine est animée par Motion, on coupe les transitions et animations CSS correspondantes ===== */
+.mo-vit .vit-img{transition:none}
+.mo-vit .vit-info.chg .vit-nom,.mo-vit .vit-info.chg .vit-prix{animation:none}
