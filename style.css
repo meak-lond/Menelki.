@@ -787,3 +787,7 @@ body{background:var(--aurore),var(--noir);background-repeat:no-repeat}
 .hero-long .ligne{font-size:clamp(2.4rem,11.5vw,6.4rem)}
 .hero-long .ligne.ligne-fin{font-size:clamp(1.15rem,5.2vw,2.6rem);letter-spacing:.04em;margin-top:.5em}
 .hero-long .ligne-fin>span{color:var(--cuivre,#b87a3c);-webkit-text-stroke:0;font-weight:700}
+
+/* ===== Pied de page : le nouveau slogan est plus long, il passe à la ligne au lieu d'être coupé ===== */
+.pied-marque{width:100%;grid-template-columns:auto minmax(0,1fr)}
+.pm-slogan{white-space:normal;letter-spacing:.2em;line-height:1.5;overflow-wrap:anywhere}
