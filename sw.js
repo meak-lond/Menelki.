@@ -3,13 +3,13 @@
 // Principe : on va TOUJOURS chercher la version la plus récente sur Internet ;
 // la copie gardée en mémoire ne sert que si la connexion est coupée.
 // Les données (commandes, clients, produits) ne sont JAMAIS gardées ici.
-var VERSION = 'menelki-v32';
+var VERSION = 'menelki-v33';
 var BASE = [
   './', 'index.html', 'admin.html', 'admin.css', 'admin.js', 'style.css', 'app.js', 'config.js',
   'hors-ligne.html', 'pwa.js', 'nav-mobile.js', 'favicon.svg', 'icone-192.png', 'icone-512.png', 'apple-touch-icon.png',
-  'menelki-symbole-blanc.svg', 'manifest.webmanifest', 'admin.webmanifest'
+  'menelki-symbole-blanc.svg', 'motion-effets.js', 'manifest.webmanifest', 'admin.webmanifest'
 ];
-var CDN_OK = /^https:\/\/cdn\.jsdelivr\.net\/npm\/@supabase\/supabase-js@/;
+var CDN_OK = /^https:\/\/cdn\.jsdelivr\.net\/npm\/(@supabase\/supabase-js|motion)@/;
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
