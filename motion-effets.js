@@ -135,4 +135,56 @@
     }, true);
 
   } catch (e) {}
+
+  /* ===== Étape D : panier (ouverture qui glisse, compteur qui rebondit) ===== */
+  try {
+    racine.classList.add('mo-panier');
+
+    // 1. Le panier monte depuis le bas, puis ses lignes arrivent l'une après l'autre
+    var fondPanier = document.getElementById('panier-fond');
+    if (fondPanier) {
+      var etaitOuvert = fondPanier.classList.contains('open');
+      new MutationObserver(function () {
+        var ouvert = fondPanier.classList.contains('open');
+        if (ouvert && !etaitOuvert) {
+          var boite = fondPanier.querySelector('.compte');
+          if (boite) {
+            var a = animate(boite, { y: ['100%', '0%'], opacity: [0.4, 1] }, { type: 'spring', stiffness: 220, damping: 30 });
+            Promise.resolve(a).then(function () { boite.style.transform = ''; boite.style.opacity = ''; }, function () {});
+          }
+          fondPanier.querySelectorAll('#panier-lignes .ligne-panier').forEach(function (l, i) {
+            if (i > 8) { return; }
+            l.style.opacity = '0';
+            var b = animate(l, { opacity: [0, 1], y: [18, 0] }, Object.assign({ delay: 0.18 + i * 0.06 }, ressort));
+            Promise.resolve(b).then(function () { l.style.opacity = ''; l.style.transform = ''; }, function () {});
+          });
+        }
+        etaitOuvert = ouvert;
+      }).observe(fondPanier, { attributes: true, attributeFilter: ['class'] });
+    }
+
+    // 2. Quand on ajoute un article : la pastille du compteur, l'icône du sac et la barre « Voir le panier » rebondissent
+    var nPastille = document.getElementById('nb-panier');
+    var dernierN = nPastille ? (parseInt(nPastille.textContent, 10) || 0) : 0;
+    var debutPage = Date.now();
+    document.addEventListener('mk-panier', function (e) {
+      var n = (e.detail && e.detail.n) || 0;
+      var avant = dernierN;
+      dernierN = n;
+      if (n <= avant || Date.now() - debutPage < 2500) { return; } // pas de rebond au chargement de la page
+      var pastille = document.getElementById('nb-panier');
+      var sac = document.querySelector('#btn-panier .ic');
+      var pill = document.getElementById('pill-panier');
+      function pop(el, fort) {
+        if (!el) { return; }
+        var a = animate(el, { scale: [1, fort, 1] }, { duration: 0.5, ease: douce });
+        Promise.resolve(a).then(function () { el.style.scale = ''; el.style.transform = ''; }, function () {});
+      }
+      pop(pastille, 1.7);
+      pop(sac, 1.25);
+      if (pill && !pill.hidden) { pop(pill, 1.04); }
+    });
+  } catch (e) {
+    racine.classList.remove('mo-panier');
+  }
 })();

@@ -775,3 +775,6 @@ body{background:var(--aurore),var(--noir);background-repeat:no-repeat}
 
 /* ===== Motion (étape B) : l'apparition au scroll est jouée par Motion, on coupe la transition CSS ===== */
 .mo-scroll .js .revele,.js.mo-scroll .revele{transition:none}
+
+/* ===== Motion (étape D) : l'ouverture du panier est jouée par Motion, on coupe l'animation CSS ===== */
+.mo-panier #panier-fond.open>.compte{animation:none}
