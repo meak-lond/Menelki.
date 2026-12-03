@@ -343,8 +343,9 @@
       lancerRecherche(defiler);
       return;
     }
-    if (!produits.length) { vitrineArreter(); $('rail-nouveautes').textContent = 'La première collection arrive bientôt.'; return; }
+    if (!produits.length) { vitrineArreter(); corde([]); $('rail-nouveautes').textContent = 'La première collection arrive bientôt.'; return; }
     vitrine(produits);
+    corde(produits);
     remplir('rail-nouveautes', produits.slice(0, 10));
     var v = produits.filter(function (p) { return p.meilleure_vente; });
     var promo = produits.filter(function (p) { return p.en_promo; });
@@ -1453,6 +1454,80 @@
       new IntersectionObserver(function (es) { vit.visible = es[0].isIntersecting; vitrinePlanifier(); }, { threshold: 0.3 }).observe(z);
     }
     document.addEventListener('visibilitychange', vitrinePlanifier);
+  })();
+
+
+  // ===== La corde MENELKI : articles suspendus à une corde, ils se balancent quand on fait défiler =====
+  var cordeEtat = { cle: '', arts: [], dernier: 0, tourne: false };
+  function cordeCintre() {
+    var ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg');
+    s.setAttribute('viewBox', '0 0 40 26'); s.setAttribute('class', 'corde-cintre'); s.setAttribute('aria-hidden', 'true');
+    ['M20 11V9c0-1.5 3-1.5 3-4.5a3 3 0 0 0-6 0', 'M20 11 4 22a2 2 0 0 0 1 3h30a2 2 0 0 0 1-3z'].forEach(function (d) {
+      var p = document.createElementNS(ns, 'path'); p.setAttribute('d', d); s.appendChild(p);
+    });
+    return s;
+  }
+  function cordeArticle(p, i) {
+    var b = el('button', 'corde-art'); b.type = 'button';
+    b.setAttribute('aria-label', p.nom + ', ' + fcfa(p.prix));
+    var pivot = el('span', 'corde-pivot');
+    pivot.appendChild(cordeCintre());
+    var ph = el('span', 'corde-photo');
+    var u = urlImage(p.image_url) || urlImage((p.images || [])[0]);
+    if (u) { var im = el('img'); im.src = u; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; ph.appendChild(im); }
+    else { fondLogo(ph); }
+    pivot.appendChild(ph);
+    var et = el('span', 'corde-etiquette');
+    et.appendChild(el('span', 'corde-nom', p.nom));
+    et.appendChild(el('span', 'corde-prix', fcfa(p.prix)));
+    pivot.appendChild(et);
+    b.appendChild(pivot);
+    b.addEventListener('click', function () { ouvrirFiche(p); });
+    // Chaque cintre a sa propre raideur : ils ne se balancent pas tous ensemble
+    return { pivot: pivot, ang: 0, vit: 0, k: 0.035 + (i % 3) * 0.008, coef: 1 + (i % 4) * 0.12 };
+  }
+  function cordeBoucle() {
+    var actif = false;
+    cordeEtat.arts.forEach(function (s) {
+      s.vit += -s.k * s.ang - 0.07 * s.vit;
+      s.ang += s.vit;
+      if (s.ang > 9) { s.ang = 9; } else if (s.ang < -9) { s.ang = -9; }
+      if (Math.abs(s.ang) < 0.04 && Math.abs(s.vit) < 0.04) { s.ang = 0; s.vit = 0; s.pivot.style.transform = ''; return; }
+      s.pivot.style.transform = 'rotate(' + s.ang.toFixed(2) + 'deg)';
+      actif = true;
+    });
+    if (actif) { requestAnimationFrame(cordeBoucle); } else { cordeEtat.tourne = false; }
+  }
+  function cordeSecouer(delta) {
+    if (mouvementReduit() || !window.requestAnimationFrame) { return; }
+    cordeEtat.arts.forEach(function (s) {
+      s.vit -= delta * 0.045 * s.coef;
+      if (s.vit > 2) { s.vit = 2; } else if (s.vit < -2) { s.vit = -2; }
+    });
+    if (!cordeEtat.tourne) { cordeEtat.tourne = true; requestAnimationFrame(cordeBoucle); }
+  }
+  function corde(prods) {
+    var z = $('corde'); if (!z) { return; }
+    var liste = (prods || []).filter(function (p) { return urlImage(p.image_url) || (p.images || []).some(urlImage); }).slice(0, 12);
+    if (!liste.length) { z.hidden = true; return; }
+    z.hidden = false;
+    var cle = liste.map(function (p) { return p.id; }).join(',');
+    if (cle === cordeEtat.cle) { return; }
+    cordeEtat.cle = cle;
+    var fil = $('corde-fil'); fil.textContent = '';
+    cordeEtat.arts = liste.map(function (p, i) {
+      var art = cordeArticle(p, i);
+      fil.appendChild(art.pivot.parentNode);
+      return art;
+    });
+  }
+  (function cordeInit() {
+    var piste = $('corde-piste'); if (!piste) { return; }
+    cordeEtat.dernier = piste.scrollLeft;
+    piste.addEventListener('scroll', function () {
+      var x = piste.scrollLeft, d = x - cordeEtat.dernier; cordeEtat.dernier = x;
+      if (d) { cordeSecouer(d); }
+    }, { passive: true });
   })();
 
   chargerProduits();
