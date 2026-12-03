@@ -303,7 +303,7 @@
     $('f-suppr').hidden = (id === null); $('f-dupli').hidden = (id === null);
     $('f-titre').textContent = id === null ? 'Nouvel article' : "Modifier l'article";
     $('f-save').disabled = false;
-    if (id === null) { remplir({}); montrerProd('formulaire'); return; }
+    if (id === null) { remplir({}); calculerMarge(); montrerProd('formulaire'); return; }
     var r = await db.from('produits').select('*').eq('id', id).single();
     if (r.error || !r.data) { $('msg-liste').textContent = "Impossible d'ouvrir cet article."; return; }
     remplir(r.data);
@@ -312,6 +312,7 @@
       $('f-achat').value = cc.data.prix_achat === null ? '' : cc.data.prix_achat;
       $('f-transport').value = cc.data.transport === null ? '' : cc.data.transport;
     }
+    calculerMarge();
     montrerProd('formulaire');
   }
 
@@ -418,6 +419,37 @@
   // ----- Enregistrer / supprimer -----
   function entier(champ) { var v = $(champ).value.trim(); return v === '' ? null : parseInt(v, 10); }
   function erreur(t) { $('f-msg').className = 'msg'; $('f-msg').textContent = t; }
+
+  // ----- Calcul de marge (privé) -----
+  var COMMISSION = 0.0314, MARGE_CIBLE = 0.15;
+  function fcfaTxt(n) { return Math.round(n).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ') + ' FCFA'; }
+  function calculerMarge() {
+    var boite = $('f-marge');
+    var prix = entier('f-prix'), achat = entier('f-achat'), transport = entier('f-transport');
+    if (prix === null || isNaN(prix) || prix <= 0 || achat === null || isNaN(achat)) { boite.hidden = true; return; }
+    if (transport === null || isNaN(transport)) { transport = 0; }
+    var cout = achat + transport, frais = Math.round(prix * COMMISSION), gain = prix - cout - frais;
+    var marge = gain / prix, seuil = Math.ceil(cout / (1 - COMMISSION));
+    var conseille = Math.ceil(cout / (1 - COMMISSION - MARGE_CIBLE) / 500) * 500;
+    var etat, classe;
+    if (gain <= 0) { classe = 'perte'; etat = 'Tu vends à perte : le prix doit dépasser ' + fcfaTxt(seuil) + '.'; }
+    else if (marge < 0.10) { classe = 'faible'; etat = 'Marge trop faible (moins de 10 %). Prix conseillé : ' + fcfaTxt(conseille) + '.'; }
+    else if (marge < MARGE_CIBLE) { classe = 'juste'; etat = 'Marge juste (moins de 15 %). Prix conseillé : ' + fcfaTxt(conseille) + '.'; }
+    else { classe = 'bon'; etat = 'Marge saine (15 % ou plus).'; }
+    boite.className = 'calc-marge ' + classe;
+    boite.textContent = '';
+    function ligne(t, v) { var d = document.createElement('div'); d.className = 'cm-ligne'; var s = document.createElement('span'); s.textContent = t; var b = document.createElement('b'); b.textContent = v; d.appendChild(s); d.appendChild(b); boite.appendChild(d); }
+    var tit = document.createElement('div'); tit.className = 'cm-tit'; tit.textContent = 'Marge (privé, par pièce)'; boite.appendChild(tit);
+    ligne('Coût de revient', fcfaTxt(cout));
+    ligne('Commission paiement (3,14 %)', fcfaTxt(frais));
+    ligne('Bénéfice', fcfaTxt(gain));
+    ligne('Marge', (marge * 100).toFixed(1).replace('.', ',') + ' %');
+    ligne('Seuil de rentabilité', fcfaTxt(seuil));
+    var e = document.createElement('div'); e.className = 'cm-etat'; e.textContent = etat; boite.appendChild(e);
+    boite.hidden = false;
+  }
+  ['f-prix', 'f-achat', 'f-transport'].forEach(function (i) { $(i).addEventListener('input', calculerMarge); });
+
 
   $('f-save').addEventListener('click', async function () {
     var nom = $('f-nom').value.trim(), prix = entier('f-prix'), stock = entier('f-stock');

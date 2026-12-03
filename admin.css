@@ -616,3 +616,13 @@ input:focus,select:focus,textarea:focus{background:rgba(255,255,255,.11);border-
 .lc-choix{flex:1;min-width:0;font-size:16px}
 .lc-mini{width:44px;height:55px;object-fit:cover;border-radius:10px;flex:none}
 .lc-mini[hidden]{display:none}
+
+/* Calcul de marge (privé) */
+.calc-marge{margin:10px 0 4px;padding:12px 14px;border-radius:14px;border:1px solid var(--bord,rgba(249,231,212,.11));background:rgba(249,231,212,.05);font-size:.85rem;line-height:1.6}
+.calc-marge .cm-tit{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--doux,#a08c7e);margin-bottom:4px}
+.calc-marge .cm-ligne{display:flex;justify-content:space-between;gap:12px}
+.calc-marge .cm-ligne b{font-weight:600}
+.calc-marge.bon .cm-etat{color:var(--ok,#9bd4a6)}
+.calc-marge.juste .cm-etat{color:var(--cuivre-clair,#d9964f)}
+.calc-marge.perte .cm-etat,.calc-marge.faible .cm-etat{color:var(--err,#ff9f93)}
+.calc-marge .cm-etat{margin-top:6px;font-weight:600}
