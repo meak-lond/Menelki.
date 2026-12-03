@@ -791,3 +791,9 @@ body{background:var(--aurore),var(--noir);background-repeat:no-repeat}
 /* ===== Pied de page : le nouveau slogan est plus long, il passe à la ligne au lieu d'être coupé ===== */
 .pied-marque{width:100%;grid-template-columns:auto minmax(0,1fr)}
 .pm-slogan{white-space:normal;letter-spacing:.2em;line-height:1.5;overflow-wrap:anywhere}
+
+/* ===== Footer reveal : le pied de page est fixé en bas, la page glisse dessus (pied-reveal.js) ===== */
+.pied-reveal footer{position:fixed;left:0;right:0;bottom:0;z-index:0;padding-bottom:calc(40px + 88px + env(safe-area-inset-bottom,0px))}
+.pied-reveal #contenu{position:relative;z-index:1;margin-bottom:var(--pied-h,0px);background:var(--aurore),var(--noir);background-repeat:no-repeat;box-shadow:0 18px 40px rgba(16,9,6,.35)}
+.pied-reveal body{padding-bottom:0}
+.pied-reveal footer>*{transform:translateY(calc((1 - var(--rev,1)) * -46px));opacity:calc(.3 + .7 * var(--rev,1));will-change:transform,opacity}
