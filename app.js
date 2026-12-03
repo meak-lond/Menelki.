@@ -862,7 +862,8 @@
     var d = el('div'); d.appendChild(el('strong', '', titre)); d.appendChild(el('span', '', texte));
     l.appendChild(d); return l;
   }
-  function fermerFiche() { $('fiche-fond').classList.remove('open'); }
+  var titreAccueil = document.title;
+  function fermerFiche() { $('fiche-fond').classList.remove('open'); document.title = titreAccueil; }
 
   function ouvrirFiche(p) {
     if (window.suivi) { window.suivi('view_item', { items: [{ item_id: String(p.id), item_name: p.nom || '' }] }); }
@@ -958,6 +959,9 @@
     c.appendChild(barre);
     $('fiche-fond').classList.add('open');
     $('fiche-fond').querySelector('.compte').scrollTop = 0;
+    // Titre de l'onglet : nom de l'article + marque, 60 caractères maximum
+    var tp = (p.nom || '') + ' | MENELKI';
+    document.title = tp.length > 60 ? (p.nom || '').slice(0, 49) + '… | MENELKI' : tp;
   }
   $('fiche-fermer').addEventListener('click', fermerFiche);
 
