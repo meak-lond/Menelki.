@@ -280,6 +280,7 @@
     $('f-nom').value = p.nom || '';
     $('f-cat').value = p.categorie || 'vetements';
     $('f-prix').value = (p.prix === undefined || p.prix === null) ? '' : p.prix;
+    $('f-achat').value = ''; $('f-transport').value = '';
     $('f-tailles').value = (p.tailles || []).join(', ');
     $('f-couleurs').value = (p.couleurs || []).join(', ');
     $('f-desc').value = p.description || '';
@@ -306,6 +307,11 @@
     var r = await db.from('produits').select('*').eq('id', id).single();
     if (r.error || !r.data) { $('msg-liste').textContent = "Impossible d'ouvrir cet article."; return; }
     remplir(r.data);
+    var cc = await db.from('produits_couts').select('prix_achat,transport').eq('produit_id', id).maybeSingle();
+    if (cc.data) {
+      $('f-achat').value = cc.data.prix_achat === null ? '' : cc.data.prix_achat;
+      $('f-transport').value = cc.data.transport === null ? '' : cc.data.transport;
+    }
     montrerProd('formulaire');
   }
 
@@ -431,9 +437,17 @@
       en_promo: promo, ancien_prix: promo ? ancien : null
     };
     $('f-save').disabled = true; erreur('');
-    var r = enCours === null ? await db.from('produits').insert(charge) : await db.from('produits').update(charge).eq('id', enCours);
+    var achat = entier('f-achat'), transport = entier('f-transport');
+    if ((achat !== null && (isNaN(achat) || achat < 0)) || (transport !== null && (isNaN(transport) || transport < 0))) { erreur("Le prix d'achat et le transport doivent être des nombres positifs, ou vides."); return; }
+    $('f-save').disabled = true; erreur('');
+    var r = enCours === null ? await db.from('produits').insert(charge).select('id').single() : await db.from('produits').update(charge).eq('id', enCours);
+    if (r.error) { $('f-save').disabled = false; erreur("Enregistrement impossible : " + r.error.message); return; }
+    var idProd = enCours !== null ? enCours : (r.data && r.data.id);
+    if (idProd && (achat !== null || transport !== null || enCours !== null)) {
+      var rc = await db.from('produits_couts').upsert({ produit_id: idProd, prix_achat: achat, transport: transport, maj_le: new Date().toISOString() });
+      if (rc.error) { $('f-save').disabled = false; erreur("Article enregistré, mais pas les coûts : " + rc.error.message); return; }
+    }
     $('f-save').disabled = false;
-    if (r.error) { erreur("Enregistrement impossible : " + r.error.message); return; }
     montrerProd('liste');
     await chargerArticles();
     $('msg-liste').className = 'msg ok';

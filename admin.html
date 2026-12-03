@@ -296,6 +296,12 @@
     <label for="f-prix">Prix en FCFA *</label>
     <input type="number" id="f-prix" inputmode="numeric" min="0" placeholder="Ex. 18000">
 
+    <label for="f-achat">Prix d'achat fournisseur en FCFA (privé)</label>
+    <input type="number" id="f-achat" inputmode="numeric" min="0" placeholder="Ex. 8500">
+    <label for="f-transport">Transport par pièce en FCFA (privé)</label>
+    <input type="number" id="f-transport" inputmode="numeric" min="0" placeholder="Ex. 500">
+    <p class="aide">Ces deux montants ne sont visibles que par toi : ils ne s'affichent jamais sur la boutique.</p>
+
     <label>Photos</label>
     <div id="photos" class="photos"></div>
     <label class="btn clair ajout-photo" for="f-fichiers">+ Ajouter des photos</label>
@@ -351,6 +357,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script src="pwa.js"></script>
-<script src="admin.js?v=20"></script>
+<script src="admin.js?v=21"></script>
 </body>
 </html>
