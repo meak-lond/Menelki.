@@ -1,394 +1,396 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MENELKI | On gère le style, on est ensemble</title>
-<meta name="description" content="MENELKI : streetwear élégant et urbain. Vêtements, chaussures, accessoires. Livraison à Yamoussoukro et Abidjan en 3 jours maximum.">
-<meta name="theme-color" content="#f9e7d4">
-<link rel="canonical" href="https://meak-lond.github.io/Menelki./">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Menelki — Drop 01</title>
+<meta name="description" content="Streetwear pour la jeunesse. Pièces limitées, un seul rendez-vous à chaque drop.">
+<meta name="theme-color" content="#F4F2EE">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="MENELKI">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="MENELKI">
+<meta property="og:title" content="Menelki — Drop 01">
+<meta property="og:description" content="Pièces limitées. Reviens au prochain drop.">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="MENELKI | On gère le style, on est ensemble">
-<meta property="og:description" content="Streetwear élégant : vêtements, chaussures et accessoires pour ceux qui osent se démarquer.">
-<meta property="og:url" content="https://meak-lond.github.io/Menelki./">
-<meta property="og:image" content="https://meak-lond.github.io/Menelki./og-image.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"MENELKI","url":"https://meak-lond.github.io/Menelki./","inLanguage":"fr"}</script>
-<script>document.documentElement.classList.add('js');document.documentElement.classList.add('mo');setTimeout(function(){document.documentElement.classList.remove('mo');},4000);</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=33">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter+Tight:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F2EE; --ink:#0A0A0B; --accent:#D4FF3A; --on-accent:#0A0A0B;
+  --muted:color-mix(in srgb,var(--ink) 58%,transparent);
+  --line:color-mix(in srgb,var(--ink) 16%,transparent);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --display:"Archivo","Arial Black",Impact,sans-serif;
+  --text:"Inter Tight",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--text)}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.muted{color:var(--muted)}
+.wrap{padding:0 20px;max-width:1100px;margin:0 auto}
+
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:56px}
+.logo{font:800 20px/1 var(--display);font-stretch:125%;letter-spacing:-.02em;text-decoration:none}
+
+/* entrée */
+.intro{padding:24px 0 8px}
+.intro-top{display:flex;justify-content:space-between;margin-bottom:14px}
+h1{font:800 clamp(56px,19vw,180px)/.84 var(--display);font-stretch:125%;letter-spacing:-.045em;text-transform:uppercase}
+h1 .line{display:block;overflow:hidden;padding-bottom:.06em}
+h1 .line>span{display:block;transform:translateY(105%);animation:rise .6s var(--ease) forwards}
+h1 .line:nth-child(2)>span{animation-delay:90ms}
+@keyframes rise{to{transform:none}}
+.timer-row{display:flex;justify-content:space-between;align-items:end;margin-top:18px}
+.timer{font:400 clamp(20px,5.5vw,30px)/1 var(--mono);letter-spacing:-.02em}
+
+/* carrousel */
+.car{border-top:1px solid var(--line);margin-top:20px;padding:16px 0 28px;display:grid;gap:14px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{background:none;border:0;border-bottom:1px solid transparent;min-height:44px;padding:0 10px;white-space:nowrap}
+.chip[aria-pressed="true"]{border-bottom-color:var(--ink)}
+.stage{position:relative;display:grid;place-items:center;min-height:min(78vw,400px);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.item{width:min(72vw,400px);aspect-ratio:1;display:grid;place-items:center;text-align:center;animation:float 6s ease-in-out infinite;transition:opacity .28s var(--ease),filter .28s var(--ease),transform .28s var(--ease)}
+.item.ph{border:1px dashed var(--line)}
+.item img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.shade{position:absolute;bottom:6%;width:40%;height:16px;border-radius:50%;background:var(--ink);opacity:.18;filter:blur(14px);animation:shadow 6s ease-in-out infinite}
+.stage.swap .item{opacity:0;filter:blur(10px);transform:scale(.95)}
+@keyframes float{50%{transform:translateY(-14px)}}
+@keyframes shadow{50%{transform:scale(.8);opacity:.1}}
+.info{display:grid;gap:14px}
+.meta{display:flex;justify-content:space-between}
+.name{font:800 clamp(40px,12vw,96px)/.9 var(--display);font-stretch:125%;letter-spacing:-.04em;text-transform:uppercase;overflow-wrap:anywhere}
+.sizes{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px}
+.sz{min-height:48px;border:1px solid var(--line);background:none;font:400 14px var(--mono)}
+.sz[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn{min-height:52px;padding:0 28px;border:1px solid var(--ink);background:var(--accent);color:var(--on-accent);font:700 16px var(--text);width:100%;transition:transform .2s var(--ease)}
+.btn:active{transform:scale(.98)}
+.nav{display:flex;justify-content:space-between;align-items:center}
+.nav button{background:none;border:0;min-height:44px;min-width:64px}
+.thumbs{display:flex;gap:10px;overflow-x:auto;padding:4px 0;scrollbar-width:none}
+.thumbs::-webkit-scrollbar{display:none}
+.th{flex:0 0 64px;height:64px;border:1px solid var(--line);background:none;padding:4px;display:grid;place-items:center;font:400 11px var(--mono)}
+.th img{width:100%;height:100%;object-fit:contain}
+.th[aria-current="true"]{border-color:var(--ink)}
+@media(min-width:760px){
+  .car{grid-template-columns:1.1fr 1fr;column-gap:40px;align-items:center}
+  .car>.chips,.car>.nav,.car>.thumbs{grid-column:1/-1}
+  .btn{width:auto;min-width:240px}
+}
+
+.assure{border-top:1px solid var(--line);padding:28px 0;display:grid;gap:8px}
+.brand{padding:72px 0;max-width:720px}
+.brand p{font:800 clamp(30px,8vw,56px)/1 var(--display);font-stretch:112%;letter-spacing:-.035em}
+.share{background:none;border:0;border-bottom:1px solid var(--ink);min-height:44px;margin-top:20px;padding:0}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* fiche de commande */
+dialog{border:0;background:var(--bg);color:var(--ink);width:100%;max-width:520px;margin:auto auto 0;padding:24px 20px 28px;max-height:92svh;overflow:auto}
+@media(min-width:760px){dialog{margin:auto}}
+dialog::backdrop{background:rgba(10,10,11,.35)}
+dialog[open]{animation:sheet .35s var(--ease)}
+@keyframes sheet{from{transform:translateY(24px);opacity:0}}
+.sheet-head{display:flex;justify-content:space-between;align-items:start;margin-bottom:18px}
+.sheet-head h3{font:800 28px/1 var(--display);font-stretch:125%;letter-spacing:-.03em;text-transform:uppercase}
+.close{background:none;border:0;min-width:44px;min-height:44px}
+label{display:grid;gap:6px;margin-bottom:14px}
+input[type=text],input[type=tel]{background:transparent;border:1px solid var(--line);color:var(--ink);font:inherit;font-size:16px;min-height:48px;padding:0 12px;border-radius:0}
+input:focus{border-color:var(--ink);outline:0}
+.sheet-sizes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.sheet-sizes label{margin:0;display:block}
+.sheet-sizes input{position:absolute;opacity:0}
+.sheet-sizes span{display:grid;place-items:center;min-width:48px;min-height:48px;border:1px solid var(--line);font:400 14px var(--mono);cursor:pointer}
+.sheet-sizes input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sheet-sizes input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
+.err{border-left:2px solid var(--ink);padding-left:10px;margin-bottom:12px;font-size:14px}
+.done{display:none;border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  h1 .line>span{transform:none}
+}
+</style>
 </head>
 <body>
-<svg style="display:none" aria-hidden="true">
-  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
-  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
-  <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
-  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
-  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
-  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
-  <symbol id="i-retour" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
-  <symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="8" x2="21" y2="8"/><line x1="3" y1="16" x2="15" y2="16"/></symbol>
-  <symbol id="i-close" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
-  <symbol id="i-chevron" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></symbol>
-  <symbol id="i-fleche" viewBox="0 0 24 24"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="14 6 20 12 14 18"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
-  <symbol id="i-colis" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol>
-  <symbol id="i-insta" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></symbol>
-  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
-  <symbol id="i-tt" viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V3c.5 2.6 2.4 4.6 5 5"/></symbol>
-  <symbol id="i-yt" viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></symbol>
-  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
-  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
-  <symbol id="i-card" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></symbol>
-  <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
-  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></symbol>
-  <symbol id="i-send" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol>
-  <symbol id="i-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></symbol>
-  <symbol id="i-minus" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></symbol>
-  <symbol id="i-pause" viewBox="0 0 24 24"><line x1="9" y1="5" x2="9" y2="19"/><line x1="15" y1="5" x2="15" y2="19"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><polygon points="7 4 19 12 7 20 7 4"/></symbol>
-</svg>
 
-
-<a class="skip" href="#contenu">Aller au contenu</a>
-
-<header id="entete">
-  <div class="barre">
-    <div class="gauche">
-      <span id="btn-menu" role="button" aria-label="Menu"><svg class="ic"><use href="#i-menu"/></svg></span>
-      <a class="logo" href="#" data-go="haut" aria-label="MENELKI, accueil"><svg class="eclat-h" viewBox="25.8 8.4 151.8 183.3" aria-hidden="true" focusable="false"><defs><mask id="eh-k" maskUnits="userSpaceOnUse" x="-60" y="-60" width="320" height="320"><rect x="-60" y="-60" width="320" height="320" fill="#fff"/><path d="M14 142 C 20 48, 150 6, 190 66 C 140 34, 52 60, 14 142 Z" fill="#000" stroke="#000" stroke-width="9" stroke-linejoin="round"/></mask><mask id="eh-s" maskUnits="userSpaceOnUse" x="-60" y="-60" width="320" height="320"><path class="sw" pathLength="1" d="M12 150 C 34 56, 128 22, 196 62" fill="none" stroke="#fff" stroke-width="70"/></mask></defs><g transform="translate(100 100) scale(0.84) translate(-100 -100)" fill="currentColor"><g mask="url(#eh-k)"><g class="st"><path transform="rotate(-18 100 100)" d="M100 6 Q108 90 156 100 Q108 110 100 194 Q92 110 44 100 Q92 90 100 6Z"/></g></g><path mask="url(#eh-s)" d="M14 142 C 20 48, 150 6, 190 66 C 140 34, 52 60, 14 142 Z"/><g transform="translate(176 24)"><g class="gl"><path d="M0 -14 Q2 -2 14 0 Q2 2 0 14 Q-2 2 -14 0 Q-2 -2 0 -14Z"/></g></g></g></svg><span>MENELKI</span></a>
-    </div>
-    <nav class="nav-bureau" aria-label="Navigation">
-      <a href="#nouveautes">Nouveautés</a>
-      <a href="#categories">Catégories</a>
-      <a href="#univers">L'univers</a>
-      <a href="#lookbook">Lookbook</a>
-    </nav>
-    <div class="icones">
-      <span id="btn-recherche" role="button" aria-label="Rechercher"><svg class="ic"><use href="#i-search"/></svg></span>
-      <span id="btn-favoris" role="button" aria-label="Mes favoris"><svg class="ic"><use href="#i-heart"/></svg><sup id="nb-favoris"></sup></span>
-      <span id="btn-compte" role="button" aria-label="Mon compte"><svg class="ic"><use href="#i-user"/></svg><em id="nom-compte"></em></span>
-      <span id="btn-panier" role="button" aria-label="Panier"><svg class="ic"><use href="#i-bag"/></svg><sup id="nb-panier"></sup></span>
-    </div>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Menelki, accueil">MENELKI</a>
   </div>
-  <div class="recherche" id="zone-recherche"><input type="search" id="champ-recherche" placeholder="Rechercher un article…" aria-label="Rechercher"></div>
 </header>
 
-<main id="contenu">
-
-<section class="hero" id="haut">
-  <div class="hero-fonds" aria-hidden="true">
-    <figure><img src="look-art.jpg" alt="" style="object-position:50% 30%"></figure>
-  </div>
-  <div class="hero-in">
-    <p class="hero-sur" style="--i:0">Streetwear élégant · Collection 01</p>
-    <h1 class="hero-titre hero-long" aria-label="On gère le style, on est ensemble, c'est MENELKI ohhh !">
-      <span class="ligne"><span style="--i:1">On gère</span></span>
-      <span class="ligne"><span style="--i:2">le style,</span></span>
-      <span class="ligne"><span style="--i:3">on est</span></span>
-      <span class="ligne"><span style="--i:4">ensemble</span></span>
-      <span class="ligne ligne-fin"><span style="--i:5">c'est MENELKI ohhh !</span></span>
-    </h1>
-    <p class="hero-sous" style="--i:5">Vêtements, chaussures, bijoux et bracelets. Commande depuis ton compte et paie par Wave ou Orange Money.</p>
-    <div class="boutons" style="--i:6">
-      <a class="btn" href="#nouveautes">Découvrir la collection</a>
-      <a class="btn clair" href="#univers">L'univers MENELKI</a>
+<main id="top">
+  <section class="intro wrap" aria-labelledby="t">
+    <div class="intro-top mono muted"><span id="drop-label">Drop 01</span><span id="count-label"></span></div>
+    <h1 id="t"><span class="line"><span>Le drop</span></span><span class="line"><span>arrive</span></span></h1>
+    <div class="timer-row">
+      <div>
+        <p class="mono muted">Ouverture</p>
+        <p class="timer" id="timer" aria-live="off">--:--:--</p>
+      </div>
     </div>
-  </div>
-  <div class="defiler" aria-hidden="true">Défiler</div>
-</section>
+  </section>
 
+  <section id="pieces" class="wrap car" aria-label="Pièces du drop" aria-busy="true">
+    <p class="mono muted">Chargement…</p>
+  </section>
 
-<div class="bandeau" id="bandeau" role="region" aria-label="Informations de la boutique" hidden></div>
+  <section class="wrap assure mono muted" aria-label="Infos pratiques" id="assure"></section>
 
-<section class="vitrine" id="vitrine" aria-roledescription="carrousel" aria-label="La vitrine MENELKI" hidden>
-  <div class="vit-scene" id="vit-scene">
-    <img class="vit-img" id="vit-img-0" alt="" decoding="async"><img class="vit-img" id="vit-img-1" alt="" decoding="async">
-    <div class="vit-voile" aria-hidden="true"></div>
-    <button type="button" class="vit-fl vit-prec" id="vit-prec" aria-label="Article précédent"><svg class="ic"><use href="#i-chevron"/></svg></button>
-    <button type="button" class="vit-fl vit-suiv" id="vit-suiv" aria-label="Article suivant"><svg class="ic"><use href="#i-chevron"/></svg></button>
-    <button type="button" class="vit-pause" id="vit-pause" aria-label="Mettre en pause le défilement"><svg class="ic"><use href="#i-pause"/></svg></button>
-    <div class="vit-info" id="vit-info">
-      <div class="vit-nom" id="vit-nom"></div>
-      <div class="vit-prix" id="vit-prix"></div>
-      <div class="vit-couleurs" id="vit-couleurs"></div>
-      <button type="button" class="vit-voir" id="vit-voir">Voir l'article</button>
-    </div>
-    <div class="vit-points" id="vit-points"></div>
-  </div>
-</section>
-
-<nav class="pastilles" aria-label="Catégories">
-  <a class="pastille actif" href="#nouveautes" data-cat="">Tout</a>
-  <a class="pastille" href="#nouveautes" data-cat="vetements">Vêtements</a>
-  <a class="pastille" href="#nouveautes" data-cat="chaussures">Chaussures</a>
-  <a class="pastille" href="#nouveautes" data-cat="bijoux">Bijoux</a>
-  <a class="pastille" href="#nouveautes" data-cat="bracelets">Bracelets</a>
-</nav>
-
-<section id="categories" class="section">
-  <div class="s-tete"><h2 class="revele"><small>Shop</small>Par catégorie</h2></div>
-  <div class="cats">
-    <a class="cat revele" href="#nouveautes" data-cat="vetements" style="--pos:50% 52%;--zoom:1.12;--d:0s"><img src="look-tabouret-s.jpg" alt="" loading="lazy"><span class="cat-txt"><span class="cat-nom">Vêtements</span><svg class="ic cat-fl"><use href="#i-fleche"/></svg></span></a>
-    <a class="cat revele" href="#nouveautes" data-cat="chaussures" style="--pos:62% 94%;--zoom:1.5;--d:.12s"><img src="look-art.jpg" alt="" loading="lazy"><span class="cat-txt"><span class="cat-nom">Chaussures</span><svg class="ic cat-fl"><use href="#i-fleche"/></svg></span></a>
-    <a class="cat revele" href="#nouveautes" data-cat="bijoux" style="--pos:50% 40%;--zoom:1.35;--d:.24s"><img src="look-rue.jpg" alt="" loading="lazy"><span class="cat-txt"><span class="cat-nom">Bijoux</span><svg class="ic cat-fl"><use href="#i-fleche"/></svg></span></a>
-    <a class="cat revele" href="#nouveautes" data-cat="bracelets" style="--pos:34% 64%;--zoom:1.9;--d:.36s"><img src="look-tabouret.jpg" alt="" loading="lazy"><span class="cat-txt"><span class="cat-nom">Bracelets</span><svg class="ic cat-fl"><use href="#i-fleche"/></svg></span></a>
-  </div>
-</section>
-
-<section id="resultats" class="section" style="display:none">
-  <div class="s-tete"><h2><small>Sélection</small>Résultats</h2></div>
-  <p class="filtre" id="filtre-info"></p>
-  <div class="catalogue" id="liste-produits"></div>
-</section>
-
-<div id="bandes">
-  <section id="corde" class="section corde" hidden aria-label="La corde MENELKI"><div class="s-tete"><h2 class="revele"><small>La corde</small>Accroché pour toi</h2><p class="s-note revele">Glisse pour parcourir, touche un article pour l'ouvrir.</p></div><div class="corde-piste" id="corde-piste"><div class="corde-fil" id="corde-fil"></div></div></section>
-  <section id="nouveautes" class="section"><div class="s-tete"><h2 class="revele"><small>Collection 01</small>Nouveautés</h2><p class="s-note revele">Les dernières pièces, sélectionnées avec exigence.</p></div><div class="rail" id="rail-nouveautes">Chargement…</div></section>
-  <section id="ventes" class="section" style="display:none"><div class="s-tete"><h2 class="revele"><small>Incontournables</small>Meilleures ventes</h2></div><div class="rail" id="rail-ventes"></div></section>
-  <section id="promos" class="section" style="display:none"><div class="s-tete"><h2 class="revele"><small>Offres</small>Promotions</h2></div><div class="rail" id="rail-promos"></div></section>
-</div>
-
-<section id="univers" class="univers">
-  <img class="univers-sym" src="menelki-symbole-blanc.svg" alt="" aria-hidden="true">
-  <div class="section">
-    <h2 class="revele"><small>L'univers de la marque</small>Plus qu'une marque</h2>
-    <ul class="mots">
-      <li class="revele" style="--d:0s">Mystérieux</li>
-      <li class="revele" style="--d:.1s">Urbain</li>
-      <li class="revele" style="--d:.2s">International</li>
-      <li class="revele" style="--d:.3s">Jeunes</li>
-    </ul>
-    <p class="manifeste revele"><em>MENELKI est plus qu'une marque, c'est un état d'esprit.</em> Elle incarne la liberté, l'ambition et la volonté de se démarquer. Chaque pièce est une expression de soi, un rappel que tu écris ta propre histoire.</p>
-    <p class="signature revele"><img src="menelki-symbole-blanc.svg" alt="">On gère le style, on est ensemble, c'est MENELKI ohhh !</p>
-  </div>
-</section>
-
-<section id="lookbook" class="section">
-  <div class="s-tete"><h2 class="revele"><small>Lookbook</small>On gère le style</h2><p class="s-note revele">Trois portraits, trois façons d'écrire la sienne.</p></div>
-  <div class="looks">
-    <figure class="look l1"><div class="look-cadre revele-img"><img class="px" src="look-tabouret.jpg" alt="Portrait de dos : t-shirt blanc oversize, bob jaune, assis sur un tabouret" loading="lazy"></div><figcaption class="revele"><b>01</b> Minimaliste</figcaption></figure>
-    <figure class="look l2"><div class="look-cadre revele-img" style="--d:.15s"><img class="px" src="look-rue.jpg" alt="Portrait en ville : casquette verte, veste sombre, cheveux bouclés" loading="lazy"></div><figcaption class="revele"><b>02</b> Urbain</figcaption></figure>
-    <figure class="look l3"><div class="look-cadre revele-img" style="--d:.3s"><img class="px" src="look-art.jpg" alt="Silhouette de dos : veste orange peinte à la main, jean customisé, baskets blanches" loading="lazy"></div><figcaption class="revele"><b>03</b> Liberté</figcaption></figure>
-  </div>
-</section>
-
-<div class="garanties-wrap">
-  <div class="garanties">
-    <div><svg class="ic"><use href="#i-globe"/></svg><b>Paiement mobile money</b>Wave ou Orange Money</div>
-    <div><svg class="ic"><use href="#i-retour"/></svg><b>Suivi des commandes</b>Dans ton compte</div>
-    <div><svg class="ic"><use href="#i-lock"/></svg><b>Retours</b>Demande depuis ton compte</div>
-    <div><svg class="ic"><use href="#i-chat"/></svg><b>Une question ?</b>L'assistant du site répond</div>
-  </div>
-</div>
-
-<section class="newsletter">
-  <img class="news-fond" src="look-rue.jpg" alt="" loading="lazy">
-  <div class="news-in">
-    <h2 class="revele"><small>Le cercle</small>Rejoins MENELKI</h2>
-    <p class="revele">Nouveautés et offres en avant-première.</p>
-    <div class="news-form revele">
-      <input type="email" id="news-email" placeholder="Ton e-mail" autocomplete="email" aria-label="Ton e-mail">
-      <button class="btn" id="news-btn">Je rejoins</button>
-    </div>
-    <p class="news-note">En t'inscrivant, tu acceptes de recevoir nos nouveautés. Tu peux te désinscrire à tout moment en nous écrivant.</p>
-    <p id="news-msg" class="news-msg"></p>
-  </div>
-</section>
-
+  <section class="wrap brand">
+    <p>Des pièces rares. Un seul rendez-vous. Toi et ta bande.</p>
+    <button class="share mono" id="share" type="button">Partager le drop</button>
+  </section>
 </main>
 
-<footer>
-  <div class="pied-haut">
-    <div><div class="pied-marque" role="img" aria-label="MENELKI, On gère le style, on est ensemble"><img src="menelki-symbole-blanc.svg" alt=""><span class="pm-nom">MENELKI</span><span class="pm-slogan">On gère le style, on est ensemble</span></div></div>
-    <div class="pied-cols">
-      <div><h4>Boutique</h4><a href="#nouveautes">Nouveautés</a><a href="#categories">Catégories</a><a href="#lookbook">Lookbook</a></div>
-      <div><h4>La marque</h4><a href="#univers">L'univers</a><a href="#haut">On gère le style</a></div>
-      <div><h4>Infos</h4><a href="mentions-legales.html">Mentions légales</a><a href="conditions-de-vente.html">Conditions de vente</a><a href="cgu.html">CGU</a><a href="confidentialite.html">Confidentialité et RGPD</a><a href="suppression-compte.html">Supprimer mon compte</a><a href="#" id="gerer-cookies">Gérer les cookies</a></div>
-      <div id="p-reseaux-bloc"><h4>Suis-nous</h4>
-        <div class="pied-reseaux" id="p-reseaux">
-          <a id="p-insta" aria-label="Instagram"><svg class="ic"><use href="#i-insta"/></svg></a>
-          <a id="p-tt" aria-label="TikTok"><svg class="ic"><use href="#i-tt"/></svg></a>
-          <a id="p-yt" aria-label="YouTube"><svg class="ic"><use href="#i-yt"/></svg></a>
-          <a id="p-fb" aria-label="Facebook"><svg class="ic"><use href="#i-fb"/></svg></a>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="pied-bas"><span>© 2026 MENELKI. Tous droits réservés</span><span>On gère le style, on est ensemble. · v18</span></div>
+<footer class="wrap mono muted">
+  <a id="wa-link" href="#">Écrire sur WhatsApp</a>
+  <span>© Menelki</span>
 </footer>
 
-<div id="menu-fond"></div>
-<aside id="menu" aria-label="Menu">
-  <div class="menu-tete"><span class="menu-titre"><img src="menelki-symbole-blanc.svg" alt="">MENELKI</span><span id="menu-fermer" role="button" aria-label="Fermer"><svg class="ic"><use href="#i-close"/></svg></span></div>
-  <div class="menu-corps">
-    <a class="m-accueil" href="#" data-go="haut">Accueil</a>
-    <a class="m-bandeau sombre" href="#" data-go="ventes">Les meilleures ventes du moment</a>
-    <a class="m-bandeau promo" href="#" data-go="promos"><span>Promos en ce moment</span><b>Shopper</b></a>
-    <a class="m-ligne" href="#" data-go="nouveautes">Nouveautés <svg class="ic"><use href="#i-chevron"/></svg></a>
-    <a class="m-ligne" href="#" data-cat="vetements">Vêtements <svg class="ic"><use href="#i-chevron"/></svg></a>
-    <a class="m-ligne" href="#" data-cat="chaussures">Chaussures <svg class="ic"><use href="#i-chevron"/></svg></a>
-    <a class="m-ligne" href="#" data-cat="bijoux">Bijoux <svg class="ic"><use href="#i-chevron"/></svg></a>
-    <a class="m-ligne" href="#" data-cat="bracelets">Bracelets <svg class="ic"><use href="#i-chevron"/></svg></a>
-    <a class="m-ligne" href="#" data-go="univers">L'univers <svg class="ic"><use href="#i-chevron"/></svg></a>
-    <a class="m-ligne" href="#" data-go="lookbook">Lookbook <svg class="ic"><use href="#i-chevron"/></svg></a>
-    <div class="m-reseaux" id="m-reseaux">
-      <a id="m-insta" aria-label="Instagram"><svg class="ic"><use href="#i-insta"/></svg></a>
-      <a id="m-tt" aria-label="TikTok"><svg class="ic"><use href="#i-tt"/></svg></a>
-      <a id="m-yt" aria-label="YouTube"><svg class="ic"><use href="#i-yt"/></svg></a>
-      <a id="m-fb" aria-label="Facebook"><svg class="ic"><use href="#i-fb"/></svg></a>
-    </div>
-    <div class="m-compte">
-      <p class="m-bienvenue" id="m-bienvenue">Bienvenue chez MENELKI</p>
-      <div id="m-invite"><button class="btn" id="m-connexion">Connexion</button><button class="btn clair" id="m-inscription">Créer un compte</button></div>
-      <div id="m-connecte" style="display:none"><button class="btn clair" id="m-deco">Se déconnecter</button></div>
-    </div>
-    <a class="m-item" id="m-moncompte"><svg class="ic"><use href="#i-user"/></svg> Mon compte</a>
-    <a class="m-item" id="m-commandes"><svg class="ic"><use href="#i-colis"/></svg> Mes commandes</a>
-    <div class="acc"><button class="acc-t">Aide &amp; Information <svg class="ic"><use href="#i-plus"/></svg></button><div class="acc-c">Pour commander : ajoute tes articles au panier, connecte-toi puis valide ta commande. Paiement par mobile money (Wave / Orange Money) ; le paiement automatique arrive bientôt.</div></div>
-    <div class="acc"><button class="acc-t">À propos de MENELKI <svg class="ic"><use href="#i-plus"/></svg></button><div class="acc-c">MENELKI est plus qu'une marque, c'est un état d'esprit : un streetwear élégant, mystérieux et urbain, pour ceux qui écrivent leur propre histoire. On gère le style, on est ensemble, c'est MENELKI ohhh !</div></div>
-    <a class="m-item" href="conditions-de-vente.html">Conditions de vente</a>
-    <a class="m-item" href="mentions-legales.html">Mentions légales</a>
-    <a class="m-item" href="cgu.html">Conditions d'utilisation (CGU)</a>
-    <a class="m-item" href="confidentialite.html">Confidentialité et RGPD</a>
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet-head">
+    <div><p class="mono muted" id="sheet-num"></p><h3 id="sheet-title"></h3><p class="mono muted" id="sheet-price"></p></div>
+    <button class="close mono" type="button" id="close" aria-label="Fermer">Fermer</button>
   </div>
-</aside>
+  <form id="order" novalidate>
+    <p class="mono muted" id="sheet-size-label" style="margin-bottom:8px">Taille</p>
+    <div class="sheet-sizes" id="sheet-sizes" role="radiogroup" aria-label="Taille"></div>
+    <label><span class="mono muted">Prénom</span><input type="text" name="prenom" autocomplete="given-name" required></label>
+    <label><span class="mono muted">Numéro WhatsApp</span><input type="tel" name="tel" inputmode="tel" autocomplete="tel" placeholder="07 00 00 00 00" required></label>
+    <label><span class="mono muted">Ville</span><input type="text" name="ville" autocomplete="address-level2" required></label>
+    <label><span class="mono muted">Quartier et point de repère</span><input type="text" name="repere" placeholder="Ex. derrière la pharmacie…" required></label>
+    <p class="mono muted" style="margin-bottom:14px">Paiement à la livraison</p>
+    <p class="err" id="err" role="alert" hidden></p>
+    <button class="btn" type="submit">Commander</button>
+  </form>
+  <div class="done" id="done" role="status"></div>
+</dialog>
 
-<div id="compte-fond">
-  <div class="compte">
-    <span class="fermer" id="compte-fermer" role="button" aria-label="Fermer">×</span>
-    <div id="vue-connecte" style="display:none">
-      <h3>Mon compte</h3>
-      <p id="bonjour" style="margin-bottom:18px"></p>
-      <button class="btn" id="btn-deco">Se déconnecter</button>
-    </div>
-    <div id="vue-formulaire">
-      <h3>Mon compte</h3>
-      <div class="onglets">
-        <button id="onglet-connexion" class="actif">Connexion</button>
-        <button id="onglet-inscription">Inscription</button>
-      </div>
-      <input type="text" id="champ-prenom" placeholder="Prénom" style="display:none" aria-label="Prénom">
-      <input type="email" id="champ-email" placeholder="E-mail" autocomplete="email" aria-label="E-mail">
-      <input type="password" id="champ-mdp" placeholder="Mot de passe (8 caractères min.)" autocomplete="current-password" aria-label="Mot de passe">
-      <button class="btn" id="btn-valider">Se connecter</button>
-      <a class="lien" id="lien-oubli">Mot de passe oublié ?</a>
-      <div id="social" style="display:none"><div class="ou">ou</div><div id="boutons-social"></div></div>
-    </div>
-    <div id="compte-msg"></div>
-  </div>
-</div>
+<script>
+/* ===== À MODIFIER ===== */
+const CONFIG = {
+  supabase: { url: "https://udonyijjsocceyhqqpmy.supabase.co", anonKey: "sb_publishable_S8awQnqO9cycA--9q3weWA_R-3qoodB" },
+  whatsapp: "225XXXXXXXXXX",          // numéro de la boutique, format international sans + (ex. 2250700000000)
+  dropDate: null,                      // ex. "2026-12-20T18:00:00+00:00" ; null = « Date à annoncer »
+  dropLabel: "Drop 01",
+  assure: ["Paiement à la livraison", "Confirmation par WhatsApp avant l'envoi", "Mobile money bientôt"],
+  // Utilisé seulement si la base produits ne répond pas
+  fallback: [
+    { nom: "Modèle 01", categorie: "vetements",  prix_fcfa: null, tailles: ["S","M","L","XL"], image_url: "" },
+    { nom: "Modèle 02", categorie: "chaussures", prix_fcfa: null, tailles: ["40","41","42","43","44"], image_url: "" },
+    { nom: "Modèle 03", categorie: "bracelets",  prix_fcfa: null, tailles: [], image_url: "" }
+  ]
+};
+const CATEGORIES = { vetements: "Vêtements", chaussures: "Chaussures", bijoux: "Bijoux", bracelets: "Bracelets" };
+/* ======================= */
 
-<div id="profil-fond">
-  <div class="compte">
-    <span class="fermer" id="profil-fermer" role="button" aria-label="Fermer">×</span>
-    <h3 id="profil-titre">On adore les nouveaux visages</h3>
-    <p class="profil-note" id="profil-intro">Finalise ton profil pour pouvoir commander.</p>
-    <span class="lbl">E-mail</span>
-    <p id="profil-email" class="profil-email"></p>
-    <label class="lbl" for="profil-prenom">Prénom *</label>
-    <input type="text" id="profil-prenom" autocomplete="given-name">
-    <label class="lbl" for="profil-nom">Nom *</label>
-    <input type="text" id="profil-nom" autocomplete="family-name">
-    <span class="lbl">Date de naissance *</span>
-    <div class="dob"><select id="dob-j" aria-label="Jour"></select><select id="dob-m" aria-label="Mois"></select><select id="dob-a" aria-label="Année"></select></div>
-    <p class="profil-note" id="profil-age"></p>
-    <span class="lbl">Je m'intéresse surtout à</span>
-    <div class="interets">
-      <label><input type="checkbox" value="vetements"> Vêtements</label>
-      <label><input type="checkbox" value="chaussures"> Chaussures</label>
-      <label><input type="checkbox" value="bijoux"> Bijoux</label>
-      <label><input type="checkbox" value="bracelets"> Bracelets</label>
-    </div>
-    <div class="consent">
-      <strong>Nouveautés et offres</strong>
-      <label><input type="checkbox" id="profil-consent"> Je souhaite recevoir les nouveautés, offres et conseils de style de MENELKI par e-mail, conformément à la <a href="confidentialite.html">politique de confidentialité</a>. Je peux me désinscrire à tout moment.</label>
-    </div>
-    <button class="btn" id="profil-valider">Rejoindre MENELKI</button>
-    <div id="profil-msg"></div>
-  </div>
-</div>
+const $ = (s, r=document) => r.querySelector(s);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const fcfa = n => n.toLocaleString("fr-FR").replace(/\s/g, "\u202F") + "\u00A0FCFA";
+const pad = n => String(n).padStart(2, "0");
+const safeImg = u => typeof u === "string" && /^https:\/\//.test(u) ? u : "";
 
-<div id="espace-fond">
-  <div class="compte">
-    <span class="fermer" id="espace-fermer" role="button" aria-label="Fermer">×</span>
-    <div id="espace-corps"></div>
-  </div>
-</div>
+$("#drop-label").textContent = CONFIG.dropLabel;
+$("#assure").replaceChildren(...CONFIG.assure.map(t => el("span", "", t)));
 
-<div id="fiche-fond">
-  <div class="compte">
-    <span class="fermer" id="fiche-fermer" role="button" aria-label="Fermer">×</span>
-    <div id="fiche-corps"></div>
-  </div>
-</div>
+/* ---------- Compte à rebours (date réelle uniquement) ---------- */
+(function(){
+  const timer = $("#timer");
+  if (!CONFIG.dropDate || isNaN(Date.parse(CONFIG.dropDate))) { timer.textContent = "Date à annoncer"; timer.style.fontSize = "18px"; return; }
+  const target = Date.parse(CONFIG.dropDate);
+  (function tick(){
+    const d = target - Date.now();
+    if (d <= 0) { timer.textContent = "Drop en ligne"; return; }
+    const days = Math.floor(d / 864e5), h = Math.floor(d % 864e5 / 36e5), m = Math.floor(d % 36e5 / 6e4), s = Math.floor(d % 6e4 / 1e3);
+    timer.textContent = (days ? days + "j " : "") + pad(h) + ":" + pad(m) + ":" + pad(s);
+    setTimeout(tick, 1000);
+  })();
+})();
 
-<div id="options-fond">
-  <div class="feuille">
-    <span class="fermer-f" id="options-fermer" role="button" aria-label="Fermer">×</span>
-    <div id="options-corps"></div>
-  </div>
-</div>
+/* ---------- Produits (Supabase, avec repli) ---------- */
+async function loadProducts(){
+  const { url, anonKey } = CONFIG.supabase || {};
+  if (!url || !anonKey) return CONFIG.fallback;
+  try {
+    const r = await fetch(url.replace(/\/$/, "") + "/rest/v1/products?select=nom,categorie,prix_fcfa,tailles,image_url,drop_numero&actif=eq.true&order=ordre.asc", {
+      headers: Object.assign({ apikey: anonKey }, anonKey.startsWith("eyJ") ? { Authorization: "Bearer " + anonKey } : {})
+    });
+    if (!r.ok) throw new Error(r.status);
+    const rows = await r.json();
+    return Array.isArray(rows) && rows.length ? rows : CONFIG.fallback;
+  } catch (e) { return CONFIG.fallback; }
+}
 
-<div id="favoris-fond">
-  <div class="compte">
-    <span class="fermer" id="favoris-fermer" role="button" aria-label="Fermer">×</span>
-    <h3>Mes favoris</h3>
-    <div id="favoris-corps"></div>
-  </div>
-</div>
+/* ---------- Carrousel ---------- */
+const root = $("#pieces");
+let all = [], list = [], idx = 0, size = null, cat = "all";
 
-<div id="panier-fond">
-  <div class="compte">
-    <span class="fermer" id="panier-fermer" role="button" aria-label="Fermer">×</span>
-    <h3 id="panier-titre">Mon panier</h3>
-    <div id="panier-lignes"></div>
-    <div id="panier-bas"></div>
-    <div id="panier-msg"></div>
-  </div>
-</div>
+function visual(p, cls){
+  const src = safeImg(p.image_url), box = el("div", cls + (src ? "" : " ph mono muted"));
+  if (src) { const i = el("img"); i.src = src; i.alt = p.nom; i.decoding = "async"; box.appendChild(i); }
+  else { box.setAttribute("role", "img"); box.setAttribute("aria-label", "Emplacement de la photo de " + p.nom); box.textContent = "Photo produit"; }
+  return box;
+}
 
-<button type="button" id="pill-panier" class="pill-panier" hidden><span id="pill-n">Voir le panier</span><span id="pill-total"></span></button>
-<nav id="onglets-bas" aria-label="Navigation principale">
-  <a href="#" data-go="haut" class="actif" id="ob-accueil"><svg class="ic"><use href="#i-home"/></svg><span>Accueil</span></a>
-  <a href="#nouveautes" data-go="nouveautes" id="ob-boutique"><svg class="ic"><use href="#i-colis"/></svg><span>Boutique</span></a>
-  <button type="button" id="ob-favoris"><svg class="ic"><use href="#i-heart"/></svg><span>Favoris</span></button>
-  <button type="button" id="ob-panier"><svg class="ic"><use href="#i-bag"/></svg><span>Panier</span><sup id="ob-nb"></sup></button>
-  <button type="button" id="ob-compte"><svg class="ic"><use href="#i-user"/></svg><span>Compte</span></button>
-</nav>
+function build(){
+  root.replaceChildren();
+  root.setAttribute("aria-busy", "false");
 
-<div id="cookies" role="dialog" aria-live="polite" aria-label="Cookies">
-  <p><strong>Cookies</strong><br>MENELKI utilise des cookies et le stockage de ton navigateur pour garder ton panier et ta connexion. Avec ton accord, nous pourrons aussi mesurer l'audience pour améliorer le site. <a href="confidentialite.html">En savoir plus</a></p>
-  <div class="cookies-btns"><button class="btn" id="cookies-ok">Accepter</button><button class="btn clair" id="cookies-non">Refuser</button></div>
-</div>
+  const cats = [...new Set(all.map(p => p.categorie))];
+  const chips = el("div", "chips"); chips.id = "chips";
+  if (cats.length > 1) {
+    [["all", "Tout"], ...cats.map(c => [c, CATEGORIES[c] || c])].forEach(([k, label]) => {
+      const b = el("button", "chip mono", label); b.type = "button"; b.dataset.cat = k; b.setAttribute("aria-pressed", String(k === cat)); chips.appendChild(b);
+    });
+  }
 
-<button id="chat-btn" aria-label="Ouvrir le chat"><svg class="ic"><use href="#i-chat"/></svg></button>
-<div id="chat-box">
-  <div class="chat-head"><span>Assistant MENELKI</span><span id="chat-fermer" role="button" aria-label="Fermer">×</span></div>
-  <div class="chat-body" id="chat-body"></div>
-  <div class="chat-saisie"><input type="text" id="chat-input" placeholder="Écris ta question…" aria-label="Ta question"><button id="chat-envoyer" aria-label="Envoyer"><svg class="ic"><use href="#i-send"/></svg></button></div>
-</div>
+  const stage = el("div", "stage"); stage.id = "stage"; stage.tabIndex = 0; stage.setAttribute("aria-roledescription", "carrousel");
+  const info = el("div", "info"); info.id = "info";
+  const nav = el("div", "nav");
+  const prev = el("button", "mono", "Préc."); prev.type = "button"; prev.id = "prev"; prev.setAttribute("aria-label", "Produit précédent");
+  const count = el("span", "mono muted"); count.id = "count"; count.setAttribute("aria-live", "polite");
+  const next = el("button", "mono", "Suiv."); next.type = "button"; next.id = "next"; next.setAttribute("aria-label", "Produit suivant");
+  nav.append(prev, count, next);
+  const thumbs = el("div", "thumbs"); thumbs.id = "thumbs";
+  root.append(chips, stage, info, nav, thumbs);
+  filter();
+}
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="config.js?v=25"></script>
-<script src="nav-mobile.js?v=19"></script>
-<script src="app.js?v=27"></script>
-<script src="pwa.js?v=18"></script>
-<script src="https://cdn.jsdelivr.net/npm/motion@14.13.0/dist/motion.js"></script>
-<script src="motion-effets.js?v=6"></script>
-<script src="pied-reveal.js?v=1"></script>
+function filter(){
+  list = cat === "all" ? all : all.filter(p => p.categorie === cat);
+  idx = 0; size = null;
+  $("#count-label").textContent = list.length + (list.length > 1 ? " pièces" : " pièce");
+  const thumbs = $("#thumbs");
+  thumbs.replaceChildren(...list.map((p, k) => {
+    const b = el("button", "th", ""); b.type = "button"; b.dataset.k = k; b.setAttribute("aria-label", p.nom);
+    const src = safeImg(p.image_url);
+    if (src) { const i = el("img"); i.src = src; i.alt = ""; i.loading = "lazy"; b.appendChild(i); } else b.textContent = pad(k + 1);
+    return b;
+  }));
+  $("#chips").querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.cat === cat)));
+  render(false);
+}
+
+function render(animate = true){
+  const stage = $("#stage"), info = $("#info");
+  const draw = () => {
+    const p = list[idx]; if (!p) return;
+    stage.replaceChildren(visual(p, "item"), el("div", "shade"));
+    stage.querySelector(".shade").setAttribute("aria-hidden", "true");
+    const meta = el("div", "meta mono muted");
+    meta.append(el("span", "", pad(idx + 1) + " / " + pad(list.length)), el("span", "", p.prix_fcfa ? fcfa(p.prix_fcfa) : "Prix bientôt"));
+    const name = el("h2", "name", p.nom);
+    const parts = [meta, name];
+    if (p.tailles && p.tailles.length) {
+      const g = el("div", "sizes"); g.setAttribute("role", "group"); g.setAttribute("aria-label", "Taille");
+      p.tailles.forEach(t => { const b = el("button", "sz", t); b.type = "button"; b.dataset.s = t; b.setAttribute("aria-pressed", String(t === size)); g.appendChild(b); });
+      parts.push(g);
+    }
+    const order = el("button", "btn", "Commander"); order.type = "button"; order.id = "order-btn";
+    parts.push(order);
+    info.replaceChildren(...parts);
+    $("#count").textContent = pad(idx + 1) + " / " + pad(list.length);
+    $("#thumbs").querySelectorAll(".th").forEach((t, k) => t.setAttribute("aria-current", String(k === idx)));
+    const cur = $("#thumbs").querySelector('[aria-current="true"]'); if (cur) cur.scrollIntoView({ inline: "center", block: "nearest" });
+    stage.classList.remove("swap");
+  };
+  if (!animate) return draw();
+  stage.classList.add("swap");
+  setTimeout(draw, 220);
+}
+
+function go(n){ if (list.length < 2) return; idx = (n + list.length) % list.length; size = null; render(); }
+
+root.addEventListener("click", e => {
+  const t = e.target;
+  if (t.closest("#prev")) return go(idx - 1);
+  if (t.closest("#next")) return go(idx + 1);
+  const th = t.closest(".th"); if (th) return go(+th.dataset.k);
+  const ch = t.closest(".chip"); if (ch) { cat = ch.dataset.cat; return filter(); }
+  const sz = t.closest(".sz"); if (sz) { size = sz.dataset.s; $("#info").querySelectorAll(".sz").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.s === size))); return; }
+  if (t.closest("#order-btn")) return openSheet();
+});
+(function swipe(){
+  let x0 = null;
+  root.addEventListener("pointerdown", e => { if (e.target.closest("#stage")) x0 = e.clientX; });
+  root.addEventListener("pointerup", e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 45) go(idx + (dx < 0 ? 1 : -1)); });
+  root.addEventListener("pointercancel", () => { x0 = null; });
+  root.addEventListener("keydown", e => { if (!e.target.closest("#stage")) return; if (e.key === "ArrowRight") go(idx + 1); if (e.key === "ArrowLeft") go(idx - 1); });
+})();
+
+loadProducts().then(rows => { all = rows; build(); });
+
+/* ---------- Enregistrement de la commande (Supabase, insertion seule) ---------- */
+function saveOrder(order){
+  const { url, anonKey } = CONFIG.supabase || {};
+  if (!url || !anonKey) return;
+  try {
+    fetch(url.replace(/\/$/, "") + "/rest/v1/orders", {
+      method: "POST", keepalive: true,
+      headers: Object.assign({ "Content-Type": "application/json", apikey: anonKey, Prefer: "return=minimal" }, anonKey.startsWith("eyJ") ? { Authorization: "Bearer " + anonKey } : {}),
+      body: JSON.stringify(Object.assign({ paiement: "livraison" }, order))
+    }).catch(() => {});
+  } catch (e) {}
+}
+
+/* ---------- Fiche de commande ---------- */
+const sheet = $("#sheet"), form = $("#order"), err = $("#err"), done = $("#done");
+function openSheet(){
+  const p = list[idx]; if (!p) return;
+  $("#sheet-num").textContent = pad(idx + 1) + " / " + pad(list.length);
+  $("#sheet-title").textContent = p.nom;
+  $("#sheet-price").textContent = p.prix_fcfa ? fcfa(p.prix_fcfa) + " + livraison" : "Prix confirmé sur WhatsApp";
+  const has = p.tailles && p.tailles.length, box = $("#sheet-sizes");
+  $("#sheet-size-label").style.display = has ? "" : "none"; box.style.display = has ? "" : "none";
+  box.replaceChildren(...(has ? p.tailles : []).map((s, k) => {
+    const l = el("label"), i = el("input"); i.type = "radio"; i.name = "taille"; i.value = s; i.checked = size ? s === size : k === 0;
+    l.append(i, el("span", "", s)); return l;
+  }));
+  err.hidden = true; done.style.display = "none"; form.style.display = "";
+  sheet.showModal ? sheet.showModal() : sheet.setAttribute("open", "");
+}
+$("#close").addEventListener("click", () => sheet.close ? sheet.close() : sheet.removeAttribute("open"));
+sheet.addEventListener("click", e => { if (e.target === sheet) sheet.close(); });
+
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const f = new FormData(form), p = list[idx];
+  const prenom = (f.get("prenom")||"").trim(), tel = (f.get("tel")||"").trim(), ville = (f.get("ville")||"").trim(), repere = (f.get("repere")||"").trim(), taille = f.get("taille");
+  if (!prenom || tel.replace(/\D/g,"").length < 8 || !ville || !repere) {
+    err.textContent = "Remplis ton prénom, ton numéro WhatsApp (8 chiffres minimum), ta ville et ton quartier."; err.hidden = false; return;
+  }
+  if (/X/.test(CONFIG.whatsapp)) { err.textContent = "Le numéro WhatsApp de la boutique n'est pas encore configuré dans le code."; err.hidden = false; return; }
+  err.hidden = true;
+  const msg = [
+    "Salut Menelki, je commande :",
+    p.nom + (taille ? ", taille " + taille : "") + (p.prix_fcfa ? ", " + fcfa(p.prix_fcfa) : ""),
+    "Prénom : " + prenom,
+    "WhatsApp : " + tel,
+    "Livraison : " + ville + ", " + repere,
+    "Paiement : à la livraison"
+  ].join("\n");
+  saveOrder({ prenom, telephone: tel, ville, repere, piece: p.nom, taille: taille || null, prix_fcfa: p.prix_fcfa });
+  window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+  form.style.display = "none";
+  done.style.display = "block";
+  done.textContent = "C’est bon " + prenom + ". Envoie le message WhatsApp qui vient de s’ouvrir : on te répond pour confirmer ta commande.";
+});
+
+/* ---------- WhatsApp et partage ---------- */
+$("#wa-link").href = !/X/.test(CONFIG.whatsapp) ? "https://wa.me/" + CONFIG.whatsapp : "#";
+$("#share").addEventListener("click", async () => {
+  const data = { title: "Menelki", text: "Regarde le drop Menelki :", url: location.href };
+  try { if (navigator.share) { await navigator.share(data); return; } } catch(e){ return; }
+  window.open("https://wa.me/?text=" + encodeURIComponent(data.text + " " + data.url), "_blank", "noopener");
+});
+</script>
 </body>
 </html>
