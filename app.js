@@ -1482,9 +1482,22 @@
     et.appendChild(el('span', 'corde-prix', fcfa(p.prix)));
     pivot.appendChild(et);
     b.appendChild(pivot);
-    b.addEventListener('click', function () { ouvrirFiche(p); });
+    b.addEventListener('click', function () { cordeOuvrir(b, p); });
     // Chaque cintre a sa propre raideur : ils ne se balancent pas tous ensemble
     return { pivot: pivot, ang: 0, vit: 0, k: 0.035 + (i % 3) * 0.008, coef: 1 + (i % 4) * 0.12 };
+  }
+  // Toucher un article : il vient se centrer sur la corde, les autres s'estompent, puis la fiche s'ouvre
+  function cordeOuvrir(b, p) {
+    var piste = $('corde-piste');
+    if (cordeEtat.occupe) { return; }
+    if (mouvementReduit() || !piste || !piste.scrollTo) { ouvrirFiche(p); return; }
+    cordeEtat.occupe = true;
+    piste.classList.add('corde-focus'); b.classList.add('corde-choisi');
+    piste.scrollTo({ left: b.offsetLeft - (piste.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
+    setTimeout(function () {
+      ouvrirFiche(p);
+      setTimeout(function () { piste.classList.remove('corde-focus'); b.classList.remove('corde-choisi'); cordeEtat.occupe = false; }, 450);
+    }, 420);
   }
   function cordeBoucle() {
     var actif = false;
