@@ -870,3 +870,6 @@ img[src$="-d.png"]{object-fit:contain!important}
 #fiche-corps .scene .gal-img:has(img[src$="-d.png"]){background:transparent}
 .scene-pendu.detoure{padding-top:4px}
 #fiche-corps .scene .gal-img img[src$="-d.png"]{box-sizing:border-box;padding:0 24px 30px}
+.scene-pendu.detoure{max-width:min(100%,calc(100vh - 380px),340px)}
+#fiche-corps .scene-pendu.detoure .gal-img{aspect-ratio:1/1.1}
+#fiche-corps .scene .gal-img img[src$="-d.png"]{padding:0 10px 18px}
