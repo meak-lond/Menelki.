@@ -193,7 +193,7 @@
   var TEINTES = [
     [/bordeaux|grenat|vin/, '#611927'], [/marine/, '#1f2a44'], [/bleu ?ciel|ciel/, '#8fb8de'], [/bleu/, '#2f5fa8'],
     [/noir/, '#100906'], [/blanc|ecru|ivoire/, '#f6f1ea'], [/creme/, '#f9e7d4'], [/beige|sable|nude/, '#d9c3a3'],
-    [/camel|marron|brun|chocolat|cafe/, '#7a4e2d'], [/kaki|olive/, '#5b6340'], [/vert/, '#2f7a4a'], [/jaune|moutarde/, '#e8c21a'],
+    [/camel|marron|brun|chocolat|cafe/, '#7a4e2d'], [/menthe|vert d.eau|sauge/, '#9fcbb4'], [/kaki|olive/, '#5b6340'], [/vert/, '#2f7a4a'], [/jaune|moutarde/, '#e8c21a'],
     [/orange|cuivre|rouille/, '#d9792b'], [/rose|fuchsia/, '#e9a1b8'], [/rouge/, '#c1272d'], [/violet|mauve|lilas/, '#7b5ea7'],
     [/gris|anthracite|charbon/, '#8a8580'], [/argent/, '#c4c4c4'], [/or\b|dore/, '#c9a24a']
   ];
@@ -878,30 +878,41 @@
     if (imgs.length) {
       imgs.forEach(function (u) { var d = el('div', 'gal-img'); var im = el('img'); im.src = u; im.alt = p.nom; im.decoding = 'async'; d.appendChild(im); gal.appendChild(d); });
     } else { var g0 = el('div', 'gal-img'); fondLogo(g0); gal.appendChild(g0); }
-    c.appendChild(gal);
+    // Scène : l'article suspendu en grand, les pastilles de couleur sur le côté
+    var scene = el('div', 'scene'), pendu = el('div', 'scene-pendu');
+    pendu.appendChild(cordeCintre()); pendu.appendChild(gal); scene.appendChild(pendu); c.appendChild(scene);
     c.appendChild(el('h3', 'fiche-nom', p.nom));
     var pr = el('div', 'fiche-prix', fcfa(p.prix));
     if (p.en_promo && p.ancien_prix) { pr.appendChild(el('s', 'ancien', fcfa(p.ancien_prix))); }
     c.appendChild(pr);
 
     if (cols.length) {
-      var libelle = el('div', 'fiche-lbl', 'Couleurs :');
+      var libelle = el('div', 'fiche-couleur', cols.length > 1 ? 'Choisis ta couleur' : 'Couleur : ' + cols[0]);
       c.appendChild(libelle);
-      var sw = el('div', 'swatches');
+      var sw = el('div', 'scene-couleurs');
       cols.forEach(function (nom) {
-        var b = el('button', 'sw'), u = urlImage(ci[nom]);
-        if (u) { var im = el('img'); im.src = u; im.alt = nom; b.appendChild(im); } else { b.textContent = nom; b.classList.add('sw-texte'); }
-        b.setAttribute('aria-label', nom);
+        var b = el('button', 'sw'), u = urlImage(ci[nom]), t = teinte(nom), rond = el('span', 'sw-rond');
+        b.type = 'button'; b.title = nom;
+        if (t) { rond.style.background = t; }
+        else if (u) { rond.style.background = 'center/cover url("' + u + '")'; }
+        else { rond.textContent = nom.charAt(0).toUpperCase(); }
+        b.appendChild(rond);
+        b.setAttribute('aria-label', 'Couleur ' + nom);
         b.addEventListener('click', function () {
-          choix.couleur = nom; libelle.textContent = 'Couleurs : ' + nom; etat.textContent = '';
-          sw.querySelectorAll('.sw').forEach(function (x) { x.classList.remove('actif'); });
-          b.classList.add('actif');
-          var idx = imgs.indexOf(u);
-          if (u && idx >= 0) { gal.scrollTo({ left: idx * gal.clientWidth, behavior: 'smooth' }); }
+          choix.couleur = nom; libelle.textContent = 'Couleur : ' + nom; etat.textContent = '';
+          sw.querySelectorAll('.sw').forEach(function (x) { x.classList.remove('actif'); x.removeAttribute('aria-pressed'); });
+          b.classList.add('actif'); b.setAttribute('aria-pressed', 'true');
+          if (!u) { return; }
+          var idx = imgs.indexOf(u), premiere = gal.querySelector('img');
+          if (idx < 0 && premiere) { premiere.src = u; idx = 0; }
+          gal.scrollTo({ left: idx * gal.clientWidth, behavior: 'auto' });
+          // L'article se balance en changeant de couleur
+          pendu.classList.remove('balance'); void pendu.offsetWidth; pendu.classList.add('balance');
         });
         sw.appendChild(b);
       });
-      c.appendChild(sw);
+      scene.appendChild(sw);
+      if (cols.length === 1) { sw.firstChild.click(); }
     }
 
     if (tailles.length) {
