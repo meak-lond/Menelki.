@@ -374,7 +374,23 @@
     return out;
   }
 
-  // Réduit la photo (1600 px max, JPEG) avant l'envoi : plus rapide et plus léger
+  // Photo détourée (PNG ou WebP avec fond transparent) : bords vides coupés, pour qu'elle pende bien à la corde
+  function cadreDetoure(c) {
+    var w = c.width, h = c.height, d = c.getContext('2d').getImageData(0, 0, w, h).data;
+    var x0 = w, y0 = h, x1 = -1, y1 = -1, vides = 0;
+    for (var y = 0; y < h; y++) {
+      for (var x = 0; x < w; x++) {
+        if (d[(y * w + x) * 4 + 3] < 20) { vides++; continue; }
+        if (x < x0) { x0 = x; } if (x > x1) { x1 = x; } if (y < y0) { y0 = y; } if (y > y1) { y1 = y; }
+      }
+    }
+    if (vides < w * h * 0.05 || x1 < 0) { return null; }
+    var r = document.createElement('canvas'); r.width = x1 - x0 + 1; r.height = y1 - y0 + 1;
+    r.getContext('2d').drawImage(c, x0, y0, r.width, r.height, 0, 0, r.width, r.height);
+    return r;
+  }
+
+  // Réduit la photo (1600 px max) avant l'envoi : PNG si le fond est transparent, sinon JPEG
   function reduire(fichier) {
     return new Promise(function (ok, ko) {
       var url = URL.createObjectURL(fichier), im = new Image();
@@ -384,7 +400,8 @@
         c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
         c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
         URL.revokeObjectURL(url);
-        c.toBlob(function (b) { if (b) { ok(b); } else { ko(new Error('Photo illisible')); } }, 'image/jpeg', 0.86);
+        var detoure = /^image\/(png|webp)$/.test(fichier.type) ? cadreDetoure(c) : null;
+        (detoure || c).toBlob(function (b) { if (b) { ok(b); } else { ko(new Error('Photo illisible')); } }, detoure ? 'image/png' : 'image/jpeg', 0.86);
       };
       im.onerror = function () { URL.revokeObjectURL(url); ko(new Error('Photo illisible')); };
       im.src = url;
@@ -403,8 +420,10 @@
       $('f-envoi').textContent = 'Envoi de la photo ' + (i + 1) + ' sur ' + fichiers.length + '…';
       try {
         var blob = await reduire(fichiers[i]);
-        var nom = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7) + '.jpg';
-        var up = await db.storage.from('produits').upload(nom, blob, { contentType: 'image/jpeg', cacheControl: '31536000' });
+        var png = blob.type === 'image/png';
+        // Le suffixe -d signale au site un article détouré
+        var nom = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7) + (png ? '-d.png' : '.jpg');
+        var up = await db.storage.from('produits').upload(nom, blob, { contentType: blob.type, cacheControl: '31536000' });
         if (up.error) { throw up.error; }
         photos.push(db.storage.from('produits').getPublicUrl(nom).data.publicUrl);
         dessinerPhotos();

@@ -126,6 +126,7 @@
   function sauverPanier() { try { localStorage.setItem('mk_panier', JSON.stringify(panier)); } catch (e) {} }
   function fcfa(n) { return Number(n).toLocaleString('fr-FR') + ' FCFA'; }
   function urlImage(u) { return (u && (u.indexOf('https://') === 0 || u.indexOf('images/') === 0)) ? u : ''; }
+  function estDetoure(u) { return /-d\.png$/.test(u || ''); }
   function cle(id, taille, couleur) { return id + '|' + (taille || '') + '|' + (couleur || ''); }
   function fondLogo(conteneur) {
     var im = el('img', 'ph-logo'); im.src = 'menelki-symbole-blanc.svg'; im.alt = ''; conteneur.appendChild(im);
@@ -881,6 +882,10 @@
     // Scène : l'article suspendu en grand, les pastilles de couleur sur le côté
     var scene = el('div', 'scene'), pendu = el('div', 'scene-pendu');
     pendu.appendChild(cordeCintre()); pendu.appendChild(gal); scene.appendChild(pendu); c.appendChild(scene);
+    // Article détouré : il a déjà son cintre, pas de carte blanche
+    function majScene(u) { pendu.classList.toggle('detoure', estDetoure(u)); }
+    majScene(imgs[0]);
+    gal.addEventListener('scroll', function () { if (gal.clientWidth) { majScene(imgs[Math.round(gal.scrollLeft / gal.clientWidth)]); } }, { passive: true });
     c.appendChild(el('h3', 'fiche-nom', p.nom));
     var pr = el('div', 'fiche-prix', fcfa(p.prix));
     if (p.en_promo && p.ancien_prix) { pr.appendChild(el('s', 'ancien', fcfa(p.ancien_prix))); }
@@ -906,6 +911,7 @@
           var idx = imgs.indexOf(u), premiere = gal.querySelector('img');
           if (idx < 0 && premiere) { premiere.src = u; idx = 0; }
           gal.scrollTo({ left: idx * gal.clientWidth, behavior: 'auto' });
+          majScene(u);
           // L'article se balance en changeant de couleur
           pendu.classList.remove('balance'); void pendu.offsetWidth; pendu.classList.add('balance');
         });
@@ -1485,6 +1491,7 @@
     pivot.appendChild(cordeCintre());
     var ph = el('span', 'corde-photo');
     var u = urlImage(p.image_url) || urlImage((p.images || [])[0]);
+    if (estDetoure(u)) { b.classList.add('detoure'); }
     if (u) { var im = el('img'); im.src = u; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; ph.appendChild(im); }
     else { fondLogo(ph); }
     pivot.appendChild(ph);

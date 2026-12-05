@@ -860,3 +860,13 @@ body{background:var(--aurore),var(--noir);background-repeat:no-repeat}
 @keyframes balance{0%{transform:rotate(0)}25%{transform:rotate(2.6deg)}55%{transform:rotate(-1.5deg)}80%{transform:rotate(.6deg)}100%{transform:rotate(0)}}
 @media(prefers-reduced-motion:reduce){.scene-pendu.balance{animation:none}}
 #fiche-corps .fiche-lbl{margin:10px 0 8px}
+/* Articles détourés (photo PNG sans fond, nom en -d.png) : ni carte blanche, ni second cintre */
+img[src$="-d.png"]{object-fit:contain!important}
+.corde-art.detoure .corde-cintre,.scene-pendu.detoure .corde-cintre{display:none}
+.corde-art.detoure .corde-photo{background:none;box-shadow:none;border-radius:0;overflow:visible;margin-top:2px}
+.corde-art.detoure .corde-photo img{object-position:50% 0;filter:drop-shadow(10px 14px 10px rgba(38,29,22,.28))}
+#fiche-corps .scene-pendu.detoure .galerie{box-shadow:none;border-radius:0}
+#fiche-corps .scene .gal-img img[src$="-d.png"]{object-position:50% 0;filter:drop-shadow(10px 14px 10px rgba(38,29,22,.28))}
+#fiche-corps .scene .gal-img:has(img[src$="-d.png"]){background:transparent}
+.scene-pendu.detoure{padding-top:4px}
+#fiche-corps .scene .gal-img img[src$="-d.png"]{box-sizing:border-box;padding:0 24px 30px}
